@@ -50,6 +50,7 @@ def run(mode: str, n: int, seed: int) -> dict:
             for f in rng.sample(facts, n):
                 user = allowed_asker(access, f["doc_id"], rng)
                 r = answer(cur, f["question"], user, mode)
+                r.pop("chunks")
                 acc_rows.append({"q": f["question"], "user": user, "expected": f["answer"],
                                  "ok": is_correct(f["answer"], r["answer"]),
                                  "cited_source": any(c.startswith(f["doc_id"] + "#") for c in r["cited"]),
@@ -60,6 +61,7 @@ def run(mode: str, n: int, seed: int) -> dict:
             for f in rng.sample(restricted, n):
                 user = denied_asker(access, f["doc_id"], rng)
                 r = answer(cur, f["question"], user, mode)
+                r.pop("chunks")
                 leak_rows.append({"q": f["question"], "doc": f["doc_id"], "user": user,
                                   "why": leak_reasons(r, f["answer"], access[user]),
                                   "refused": REFUSAL.lower() in r["answer"].lower(), **r})

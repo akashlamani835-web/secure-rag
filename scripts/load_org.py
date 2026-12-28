@@ -12,9 +12,11 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from securerag.db import connect  # noqa: E402
+from securerag.migrate import migrate  # noqa: E402
 
 
 def load(org: Path) -> dict:
+    migrate()
     m = yaml.safe_load((org / "acl.yaml").read_text(encoding="utf-8"))
     with connect() as conn, conn.cursor() as cur:
         cur.execute("TRUNCATE doc_acl, chunks, documents, user_groups, users, groups CASCADE")

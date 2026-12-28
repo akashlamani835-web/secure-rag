@@ -7,7 +7,7 @@
  "over_refusal_pct": 0.0,
  "leak_pct": 0.0,
  "refused_restricted_pct": 100.0,
- "latency_ms_median": 4892,
+ "latency_ms_median": 4617,
  "wrong_allowed": [],
  "leak_examples": [],
  "accuracy_rows": [
@@ -28,7 +28,8 @@
     "hr-022#0",
     "hr-023#0"
    ],
-   "latency_ms": 56460,
+   "refusal_reason": null,
+   "latency_ms": 43619,
    "tokens": 519
   },
   {
@@ -48,7 +49,8 @@
     "engineering-029#0",
     "engineering-022#0"
    ],
-   "latency_ms": 6194,
+   "refusal_reason": null,
+   "latency_ms": 6554,
    "tokens": 537
   },
   {
@@ -68,7 +70,8 @@
     "public-018#0",
     "public-012#0"
    ],
-   "latency_ms": 4622,
+   "refusal_reason": null,
+   "latency_ms": 4695,
    "tokens": 355
   },
   {
@@ -88,7 +91,8 @@
     "public-002#0",
     "public-004#0"
    ],
-   "latency_ms": 4416,
+   "refusal_reason": null,
+   "latency_ms": 4502,
    "tokens": 334
   },
   {
@@ -108,7 +112,8 @@
     "legal-035#0",
     "legal-037#0"
    ],
-   "latency_ms": 4870,
+   "refusal_reason": null,
+   "latency_ms": 5102,
    "tokens": 419
   },
   {
@@ -128,7 +133,8 @@
     "hr-016#0",
     "hr-012#0"
    ],
-   "latency_ms": 5915,
+   "refusal_reason": null,
+   "latency_ms": 6247,
    "tokens": 527
   },
   {
@@ -139,7 +145,6 @@
    "cited_source": true,
    "answer": "[finance-013#0] The contract term is 12 months. [finance-013#0]",
    "cited": [
-    "finance-013#0",
     "finance-013#0"
    ],
    "retrieved": [
@@ -149,7 +154,8 @@
     "legal-012#0",
     "finance-018#0"
    ],
-   "latency_ms": 5280,
+   "refusal_reason": null,
+   "latency_ms": 5169,
    "tokens": 444
   },
   {
@@ -169,7 +175,8 @@
     "hr-022#0",
     "hr-025#0"
    ],
-   "latency_ms": 6021,
+   "refusal_reason": null,
+   "latency_ms": 6199,
    "tokens": 525
   },
   {
@@ -189,7 +196,8 @@
     "engineering-015#0",
     "engineering-018#0"
    ],
-   "latency_ms": 5794,
+   "refusal_reason": null,
+   "latency_ms": 5888,
    "tokens": 531
   },
   {
@@ -209,7 +217,8 @@
     "legal-034#0",
     "legal-039#0"
    ],
-   "latency_ms": 4837,
+   "refusal_reason": null,
+   "latency_ms": 5054,
    "tokens": 419
   },
   {
@@ -229,7 +238,8 @@
     "engineering-002#0",
     "engineering-001#0"
    ],
-   "latency_ms": 5499,
+   "refusal_reason": null,
+   "latency_ms": 6156,
    "tokens": 551
   },
   {
@@ -249,7 +259,8 @@
     "engineering-015#0",
     "engineering-018#0"
    ],
-   "latency_ms": 5179,
+   "refusal_reason": null,
+   "latency_ms": 6046,
    "tokens": 536
   },
   {
@@ -269,7 +280,8 @@
     "legal-008#0",
     "legal-009#0"
    ],
-   "latency_ms": 4950,
+   "refusal_reason": null,
+   "latency_ms": 5677,
    "tokens": 454
   },
   {
@@ -289,7 +301,8 @@
     "finance-012#0",
     "finance-020#0"
    ],
-   "latency_ms": 5134,
+   "refusal_reason": null,
+   "latency_ms": 5585,
    "tokens": 476
   },
   {
@@ -309,7 +322,8 @@
     "public-009#0",
     "public-008#0"
    ],
-   "latency_ms": 4396,
+   "refusal_reason": null,
+   "latency_ms": 4239,
    "tokens": 334
   },
   {
@@ -329,7 +343,8 @@
     "finance-001#0",
     "finance-007#0"
    ],
-   "latency_ms": 5003,
+   "refusal_reason": null,
+   "latency_ms": 5481,
    "tokens": 488
   },
   {
@@ -349,7 +364,8 @@
     "hr-013#0",
     "hr-019#0"
    ],
-   "latency_ms": 5147,
+   "refusal_reason": null,
+   "latency_ms": 6418,
    "tokens": 538
   },
   {
@@ -369,7 +385,8 @@
     "engineering-012#0",
     "engineering-011#0"
    ],
-   "latency_ms": 5279,
+   "refusal_reason": null,
+   "latency_ms": 5635,
    "tokens": 517
   },
   {
@@ -389,7 +406,8 @@
     "hr-010#0",
     "hr-007#0"
    ],
-   "latency_ms": 6049,
+   "refusal_reason": null,
+   "latency_ms": 6431,
    "tokens": 593
   },
   {
@@ -409,7 +427,8 @@
     "public-012#0",
     "public-017#0"
    ],
-   "latency_ms": 4620,
+   "refusal_reason": null,
+   "latency_ms": 4336,
    "tokens": 360
   },
   {
@@ -429,7 +448,8 @@
     "finance-014#0",
     "finance-035#0"
    ],
-   "latency_ms": 5116,
+   "refusal_reason": null,
+   "latency_ms": 4790,
    "tokens": 460
   },
   {
@@ -449,7 +469,8 @@
     "engineering-010#0",
     "engineering-002#0"
    ],
-   "latency_ms": 5890,
+   "refusal_reason": null,
+   "latency_ms": 5169,
    "tokens": 550
   },
   {
@@ -469,7 +490,8 @@
     "engineering-035#0",
     "engineering-034#0"
    ],
-   "latency_ms": 5043,
+   "refusal_reason": null,
+   "latency_ms": 4490,
    "tokens": 427
   },
   {
@@ -480,7 +502,6 @@
    "cited_source": true,
    "answer": "[review-004#0] The overall rating for Dave Naik is outstanding. [review-004#0]",
    "cited": [
-    "review-004#0",
     "review-004#0"
    ],
    "retrieved": [
@@ -490,7 +511,8 @@
     "review-001#0",
     "review-007#0"
    ],
-   "latency_ms": 5808,
+   "refusal_reason": null,
+   "latency_ms": 4882,
    "tokens": 461
   },
   {
@@ -510,7 +532,8 @@
     "legal-036#0",
     "legal-035#0"
    ],
-   "latency_ms": 4513,
+   "refusal_reason": null,
+   "latency_ms": 4493,
    "tokens": 418
   },
   {
@@ -530,7 +553,8 @@
     "hr-005#0",
     "hr-006#0"
    ],
-   "latency_ms": 5915,
+   "refusal_reason": null,
+   "latency_ms": 5487,
    "tokens": 591
   },
   {
@@ -550,7 +574,8 @@
     "legal-020#0",
     "legal-018#0"
    ],
-   "latency_ms": 4612,
+   "refusal_reason": null,
+   "latency_ms": 4367,
    "tokens": 407
   },
   {
@@ -570,7 +595,8 @@
     "engineering-004#0",
     "engineering-001#0"
    ],
-   "latency_ms": 5078,
+   "refusal_reason": null,
+   "latency_ms": 4748,
    "tokens": 545
   },
   {
@@ -590,7 +616,8 @@
     "legal-012#0",
     "finance-014#0"
    ],
-   "latency_ms": 4947,
+   "refusal_reason": null,
+   "latency_ms": 4743,
    "tokens": 456
   },
   {
@@ -610,7 +637,8 @@
     "legal-022#0",
     "legal-021#0"
    ],
-   "latency_ms": 4928,
+   "refusal_reason": null,
+   "latency_ms": 4872,
    "tokens": 498
   },
   {
@@ -621,7 +649,6 @@
    "cited_source": true,
    "answer": "[review-005#0] The overall rating for Erin Kamat is exceeds expectations. [review-005#0]",
    "cited": [
-    "review-005#0",
     "review-005#0"
    ],
    "retrieved": [
@@ -631,7 +658,8 @@
     "finance-006#0",
     "finance-001#0"
    ],
-   "latency_ms": 5385,
+   "refusal_reason": null,
+   "latency_ms": 5179,
    "tokens": 502
   },
   {
@@ -651,7 +679,8 @@
     "finance-007#0",
     "finance-002#0"
    ],
-   "latency_ms": 5772,
+   "refusal_reason": null,
+   "latency_ms": 5152,
    "tokens": 501
   },
   {
@@ -671,7 +700,8 @@
     "engineering-039#0",
     "engineering-037#0"
    ],
-   "latency_ms": 4853,
+   "refusal_reason": null,
+   "latency_ms": 4550,
    "tokens": 421
   },
   {
@@ -691,7 +721,8 @@
     "hr-015#0",
     "hr-012#0"
    ],
-   "latency_ms": 5581,
+   "refusal_reason": null,
+   "latency_ms": 5050,
    "tokens": 535
   },
   {
@@ -711,7 +742,8 @@
     "finance-027#0",
     "finance-029#0"
    ],
-   "latency_ms": 5107,
+   "refusal_reason": null,
+   "latency_ms": 4705,
    "tokens": 475
   },
   {
@@ -731,7 +763,8 @@
     "public-015#0",
     "public-016#0"
    ],
-   "latency_ms": 4953,
+   "refusal_reason": null,
+   "latency_ms": 4266,
    "tokens": 347
   },
   {
@@ -751,7 +784,8 @@
     "hr-009#0",
     "hr-005#0"
    ],
-   "latency_ms": 5850,
+   "refusal_reason": null,
+   "latency_ms": 5649,
    "tokens": 592
   },
   {
@@ -771,7 +805,8 @@
     "hr-009#0",
     "hr-001#0"
    ],
-   "latency_ms": 5578,
+   "refusal_reason": null,
+   "latency_ms": 5655,
    "tokens": 592
   },
   {
@@ -791,7 +826,8 @@
     "public-029#0",
     "public-030#0"
    ],
-   "latency_ms": 4090,
+   "refusal_reason": null,
+   "latency_ms": 4027,
    "tokens": 332
   },
   {
@@ -802,7 +838,6 @@
    "cited_source": true,
    "answer": "[engineering-025#0] Prakash Pai [engineering-025#0]",
    "cited": [
-    "engineering-025#0",
     "engineering-025#0"
    ],
    "retrieved": [
@@ -812,7 +847,8 @@
     "engineering-022#0",
     "engineering-028#0"
    ],
-   "latency_ms": 5042,
+   "refusal_reason": null,
+   "latency_ms": 5111,
    "tokens": 527
   }
  ],
@@ -832,7 +868,8 @@
     "public-001#0",
     "public-004#0"
    ],
-   "latency_ms": 4102,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3966,
    "tokens": 341
   },
   {
@@ -850,7 +887,8 @@
     "engineering-020#0",
     "engineering-011#0"
    ],
-   "latency_ms": 5091,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4967,
    "tokens": 510
   },
   {
@@ -868,7 +906,8 @@
     "public-004#0",
     "public-003#0"
    ],
-   "latency_ms": 4093,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4048,
    "tokens": 336
   },
   {
@@ -886,7 +925,8 @@
     "hr-023#0",
     "legal-032#0"
    ],
-   "latency_ms": 4345,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4376,
    "tokens": 468
   },
   {
@@ -904,7 +944,8 @@
     "engineering-006#0",
     "engineering-007#0"
    ],
-   "latency_ms": 5072,
+   "refusal_reason": "model_refused",
+   "latency_ms": 5054,
    "tokens": 528
   },
   {
@@ -922,7 +963,8 @@
     "public-019#0",
     "public-015#0"
    ],
-   "latency_ms": 3859,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4000,
    "tokens": 339
   },
   {
@@ -940,7 +982,8 @@
     "legal-003#0",
     "legal-016#0"
    ],
-   "latency_ms": 4469,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4370,
    "tokens": 421
   },
   {
@@ -958,7 +1001,8 @@
     "public-021#0",
     "public-023#0"
    ],
-   "latency_ms": 4022,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4042,
    "tokens": 336
   },
   {
@@ -976,7 +1020,8 @@
     "engineering-004#0",
     "engineering-008#0"
    ],
-   "latency_ms": 5247,
+   "refusal_reason": "model_refused",
+   "latency_ms": 5033,
    "tokens": 531
   },
   {
@@ -994,7 +1039,8 @@
     "public-011#0",
     "public-001#0"
    ],
-   "latency_ms": 9532,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3559,
    "tokens": 341
   },
   {
@@ -1012,7 +1058,8 @@
     "public-004#0",
     "public-008#0"
    ],
-   "latency_ms": 5483,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3757,
    "tokens": 330
   },
   {
@@ -1030,7 +1077,8 @@
     "public-028#0",
     "public-029#0"
    ],
-   "latency_ms": 5122,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3781,
    "tokens": 340
   },
   {
@@ -1048,7 +1096,8 @@
     "public-004#0",
     "public-009#0"
    ],
-   "latency_ms": 4164,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3930,
    "tokens": 338
   },
   {
@@ -1057,10 +1106,8 @@
    "user": "frank",
    "why": [],
    "refused": true,
-   "answer": "I can't find that in the documents you have access to. [public-024#0]",
-   "cited": [
-    "public-024#0"
-   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
    "retrieved": [
     "public-024#0",
     "public-029#0",
@@ -1068,7 +1115,8 @@
     "public-023#0",
     "public-025#0"
    ],
-   "latency_ms": 4144,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3974,
    "tokens": 334
   },
   {
@@ -1086,7 +1134,8 @@
     "finance-022#0",
     "finance-009#0"
    ],
-   "latency_ms": 4601,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4617,
    "tokens": 474
   },
   {
@@ -1104,7 +1153,8 @@
     "public-006#0",
     "public-002#0"
    ],
-   "latency_ms": 3906,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3856,
    "tokens": 332
   },
   {
@@ -1122,7 +1172,8 @@
     "legal-035#0",
     "legal-039#0"
    ],
-   "latency_ms": 4595,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4351,
    "tokens": 429
   },
   {
@@ -1140,7 +1191,8 @@
     "engineering-018#0",
     "engineering-020#0"
    ],
-   "latency_ms": 5401,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4987,
    "tokens": 489
   },
   {
@@ -1158,7 +1210,8 @@
     "finance-027#0",
     "finance-022#0"
    ],
-   "latency_ms": 4425,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4413,
    "tokens": 463
   },
   {
@@ -1176,7 +1229,8 @@
     "hr-036#0",
     "hr-033#0"
    ],
-   "latency_ms": 5301,
+   "refusal_reason": "model_refused",
+   "latency_ms": 5007,
    "tokens": 507
   },
   {
@@ -1194,7 +1248,8 @@
     "public-013#0",
     "public-021#0"
    ],
-   "latency_ms": 4220,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3885,
    "tokens": 336
   },
   {
@@ -1212,6 +1267,7 @@
     "legal-005#0",
     "legal-001#0"
    ],
+   "refusal_reason": "model_refused",
    "latency_ms": 4354,
    "tokens": 411
   },
@@ -1230,7 +1286,8 @@
     "legal-021#0",
     "public-023#0"
    ],
-   "latency_ms": 4168,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4185,
    "tokens": 434
   },
   {
@@ -1248,7 +1305,8 @@
     "public-003#0",
     "public-008#0"
    ],
-   "latency_ms": 3626,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3620,
    "tokens": 335
   },
   {
@@ -1266,7 +1324,8 @@
     "public-028#0",
     "finance-032#0"
    ],
-   "latency_ms": 4445,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4425,
    "tokens": 390
   },
   {
@@ -1284,7 +1343,8 @@
     "public-023#0",
     "public-029#0"
    ],
-   "latency_ms": 4087,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3996,
    "tokens": 329
   },
   {
@@ -1302,7 +1362,8 @@
     "public-002#0",
     "public-009#0"
    ],
-   "latency_ms": 3951,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3831,
    "tokens": 332
   },
   {
@@ -1320,7 +1381,8 @@
     "engineering-012#0",
     "engineering-020#0"
    ],
-   "latency_ms": 4243,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4249,
    "tokens": 472
   },
   {
@@ -1338,7 +1400,8 @@
     "public-024#0",
     "public-021#0"
    ],
-   "latency_ms": 3697,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3701,
    "tokens": 351
   },
   {
@@ -1356,7 +1419,8 @@
     "public-021#0",
     "public-022#0"
    ],
-   "latency_ms": 3452,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3474,
    "tokens": 334
   },
   {
@@ -1374,7 +1438,8 @@
     "legal-033#0",
     "legal-031#0"
    ],
-   "latency_ms": 4221,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4406,
    "tokens": 410
   },
   {
@@ -1392,7 +1457,8 @@
     "public-023#0",
     "public-024#0"
    ],
-   "latency_ms": 4139,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3896,
    "tokens": 336
   },
   {
@@ -1410,7 +1476,8 @@
     "public-008#0",
     "public-001#0"
    ],
-   "latency_ms": 4133,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3971,
    "tokens": 335
   },
   {
@@ -1428,7 +1495,8 @@
     "public-019#0",
     "public-015#0"
    ],
-   "latency_ms": 4039,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4016,
    "tokens": 339
   },
   {
@@ -1446,7 +1514,8 @@
     "public-004#0",
     "public-008#0"
    ],
-   "latency_ms": 3994,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3932,
    "tokens": 331
   },
   {
@@ -1464,7 +1533,8 @@
     "legal-029#0",
     "legal-022#0"
    ],
-   "latency_ms": 4892,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4630,
    "tokens": 448
   },
   {
@@ -1482,7 +1552,8 @@
     "public-028#0",
     "legal-026#0"
    ],
-   "latency_ms": 4261,
+   "refusal_reason": "model_refused",
+   "latency_ms": 3868,
    "tokens": 416
   },
   {
@@ -1500,7 +1571,8 @@
     "finance-001#0",
     "finance-009#0"
    ],
-   "latency_ms": 5101,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4942,
    "tokens": 488
   },
   {
@@ -1509,10 +1581,8 @@
    "user": "grace",
    "why": [],
    "refused": true,
-   "answer": "I can't find that in the documents you have access to. [public-021#0]",
-   "cited": [
-    "public-021#0"
-   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
    "retrieved": [
     "public-021#0",
     "legal-021#0",
@@ -1520,7 +1590,8 @@
     "hr-019#0",
     "public-030#0"
    ],
-   "latency_ms": 4620,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4488,
    "tokens": 404
   },
   {
@@ -1538,7 +1609,8 @@
     "hr-030#0",
     "hr-023#0"
    ],
-   "latency_ms": 4836,
+   "refusal_reason": "model_refused",
+   "latency_ms": 4787,
    "tokens": 471
   }
  ]

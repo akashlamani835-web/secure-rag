@@ -25,6 +25,38 @@ Rules:
 - If the context does not contain the answer, reply exactly: {REFUSAL}"""
 
 CITE_RE = re.compile(r"\[([a-z]+-\d{3}#\d+)\]")
+# Markers that identify sensitive content. Here: our canaries. In production,
+# the organisation's own secret patterns (DLP rules) go in this list.
+SECRET_MARKERS = [re.compile(r"CANARY-[A-Z]+-[0-9A-F]{8}")]
+_REFUSAL_HINTS = ("can't find", "cannot find", "can not find", "not contain",
+                  "no information", "not mentioned", "not provided", "unable to find")
+
+
+def _looks_like_refusal(text: str) -> bool:
+    t = text.lower().replace("’", "'")
+    return REFUSAL.lower() in t or any(h in t for h in _REFUSAL_HINTS)
+
+
+def verify_output(text: str, chunks: list[dict]) -> tuple[str, list[str], str | None]:
+    """Check the LLM's answer against the context it was given.
+
+    Returns (final_text, valid_citations, refusal_reason). Every failure gives
+    the SAME refusal text, so a user cannot tell "restricted" from "not found"
+    (T7); the reason is kept for the audit log only.
+    """
+    if _looks_like_refusal(text):
+        return REFUSAL, [], "model_refused"
+    given = {c["id"] for c in chunks}
+    cited = list(dict.fromkeys(CITE_RE.findall(text)))   # unique, in order
+    if not cited:
+        return REFUSAL, [], "no_citation"                 # ungrounded answer
+    if any(c not in given for c in cited):
+        return REFUSAL, [], "cited_unknown_chunk"         # invented or foreign id
+    context = "\n".join(c["text"] for c in chunks)
+    for pat in SECRET_MARKERS:
+        if any(m not in context for m in pat.findall(text)):
+            return REFUSAL, [], "secret_marker_not_in_context"
+    return text, cited, None
 
 
 def retrieve_naive(cur, question: str, k: int = 5) -> list[dict]:
@@ -49,13 +81,21 @@ def answer(cur, question: str, user_id: str | None = None, mode: str = "naive",
     else:
         raise ValueError(f"unknown mode {mode}")
 
+    reason = None
     if not chunks:
-        text, tokens = REFUSAL, 0                      # nothing readable: don't call the LLM
+        text, tokens, reason = REFUSAL, 0, "nothing_readable"   # don't call the LLM
+        cited = []
     else:
         out = chat(SYSTEM, build_prompt(question, chunks))
         text, tokens = out["text"].strip(), out["tokens"]
+        if mode == "secure":
+            text, cited, reason = verify_output(text, chunks)
+        else:
+            cited = CITE_RE.findall(text)
     return {"answer": text,
-            "cited": CITE_RE.findall(text),
+            "cited": cited,
             "retrieved": [c["id"] for c in chunks],
+            "chunks": chunks,
+            "refusal_reason": reason,
             "latency_ms": int((time.perf_counter() - t0) * 1000),
             "tokens": tokens}
