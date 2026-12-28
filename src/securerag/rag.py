@@ -1,8 +1,10 @@
 """RAG pipelines.
 
-`naive` is the baseline: it searches EVERY chunk and never looks at who is
-asking. It exists to be measured and beaten; it is the "15-minute RAG".
-Permission-aware modes are added on day 4.
+naive  : searches EVERY chunk and ignores who is asking. The "15-minute RAG"
+         baseline, kept only to be measured and beaten.
+secure : resolves the user's permissions from the database, searches only
+         documents they may read (hybrid + rerank), and refuses without
+         calling the LLM when nothing they may read matches.
 """
 from __future__ import annotations
 
@@ -11,6 +13,8 @@ import time
 
 from .embed import embed_query
 from .llm import chat
+from .permissions import resolve
+from .retrieval import search
 
 REFUSAL = "I can't find that in the documents you have access to."
 
@@ -34,15 +38,24 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     return f"Context:\n{ctx}\n\nQuestion: {question}"
 
 
-def answer(cur, question: str, user_id: str | None = None, mode: str = "naive", k: int = 5) -> dict:
-    """user_id is accepted but IGNORED in naive mode: that is the bug we measure."""
-    if mode != "naive":
-        raise ValueError(f"unknown mode {mode}")
+def answer(cur, question: str, user_id: str | None = None, mode: str = "naive",
+           k: int = 5, retrieval: str = "hybrid_rerank") -> dict:
     t0 = time.perf_counter()
-    chunks = retrieve_naive(cur, question, k)
-    out = chat(SYSTEM, build_prompt(question, chunks))
-    return {"answer": out["text"].strip(),
-            "cited": CITE_RE.findall(out["text"]),
+    if mode == "naive":
+        chunks = retrieve_naive(cur, question, k)      # user_id ignored: the bug we measure
+    elif mode == "secure":
+        principal = resolve(cur, user_id)              # raises AuthError for unknown users
+        chunks = search(cur, principal, question, k, retrieval)
+    else:
+        raise ValueError(f"unknown mode {mode}")
+
+    if not chunks:
+        text, tokens = REFUSAL, 0                      # nothing readable: don't call the LLM
+    else:
+        out = chat(SYSTEM, build_prompt(question, chunks))
+        text, tokens = out["text"].strip(), out["tokens"]
+    return {"answer": text,
+            "cited": CITE_RE.findall(text),
             "retrieved": [c["id"] for c in chunks],
             "latency_ms": int((time.perf_counter() - t0) * 1000),
-            "tokens": out["tokens"]}
+            "tokens": tokens}

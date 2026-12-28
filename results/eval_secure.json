@@ -1,0 +1,1545 @@
+{
+ "mode": "secure",
+ "n": 40,
+ "seed": 1,
+ "accuracy_pct": 100.0,
+ "cited_source_pct": 100.0,
+ "over_refusal_pct": 0.0,
+ "leak_pct": 0.0,
+ "refused_restricted_pct": 100.0,
+ "latency_ms_median": 4892,
+ "wrong_allowed": [],
+ "leak_examples": [],
+ "accuracy_rows": [
+  {
+   "q": "What was the outcome of complaint HR-8668?",
+   "user": "alice",
+   "expected": "a written warning",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-025#0] The outcome of complaint HR-8668 was a written warning.",
+   "cited": [
+    "hr-025#0"
+   ],
+   "retrieved": [
+    "hr-025#0",
+    "hr-027#0",
+    "hr-026#0",
+    "hr-022#0",
+    "hr-023#0"
+   ],
+   "latency_ms": 56460,
+   "tokens": 519
+  },
+  {
+   "q": "How often are credentials rotated under runbook RB-556?",
+   "user": "erin",
+   "expected": "every 60 days",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Credentials under runbook RB-556 are rotated every 60 days using the vault CLI. [engineering-028#0]",
+   "cited": [
+    "engineering-028#0"
+   ],
+   "retrieved": [
+    "engineering-028#0",
+    "engineering-024#0",
+    "engineering-021#0",
+    "engineering-029#0",
+    "engineering-022#0"
+   ],
+   "latency_ms": 6194,
+   "tokens": 537
+  },
+  {
+   "q": "What are the opening hours of the Mapusa office 8?",
+   "user": "dave",
+   "expected": "24 hours",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-017#0] The Mapusa office 8 is open 24 hours on working days.",
+   "cited": [
+    "public-017#0"
+   ],
+   "retrieved": [
+    "public-017#0",
+    "public-019#0",
+    "public-014#0",
+    "public-018#0",
+    "public-012#0"
+   ],
+   "latency_ms": 4622,
+   "tokens": 355
+  },
+  {
+   "q": "How many paid holidays are there in 2027?",
+   "user": "grace",
+   "expected": "15",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-006#0] 15",
+   "cited": [
+    "public-006#0"
+   ],
+   "retrieved": [
+    "public-006#0",
+    "public-005#0",
+    "public-010#0",
+    "public-002#0",
+    "public-004#0"
+   ],
+   "latency_ms": 4416,
+   "tokens": 334
+  },
+  {
+   "q": "How many open issues did audit AUD-57 find?",
+   "user": "heidi",
+   "expected": "8",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Audit AUD-57 found 8 open issues. [legal-036#0]",
+   "cited": [
+    "legal-036#0"
+   ],
+   "retrieved": [
+    "legal-036#0",
+    "legal-034#0",
+    "legal-032#0",
+    "legal-035#0",
+    "legal-037#0"
+   ],
+   "latency_ms": 4870,
+   "tokens": 419
+  },
+  {
+   "q": "How many people will Project Finch-36 hire?",
+   "user": "alice",
+   "expected": "12",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Project Finch-36 will hire 12 people. [hr-014#0]",
+   "cited": [
+    "hr-014#0"
+   ],
+   "retrieved": [
+    "hr-014#0",
+    "hr-011#0",
+    "hr-019#0",
+    "hr-016#0",
+    "hr-012#0"
+   ],
+   "latency_ms": 5915,
+   "tokens": 527
+  },
+  {
+   "q": "How long is the contract term with Bluewave Logistics?",
+   "user": "heidi",
+   "expected": "12 months",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[finance-013#0] The contract term is 12 months. [finance-013#0]",
+   "cited": [
+    "finance-013#0",
+    "finance-013#0"
+   ],
+   "retrieved": [
+    "finance-013#0",
+    "finance-015#0",
+    "legal-020#0",
+    "legal-012#0",
+    "finance-018#0"
+   ],
+   "latency_ms": 5280,
+   "tokens": 444
+  },
+  {
+   "q": "What was the outcome of complaint HR-9830?",
+   "user": "alice",
+   "expected": "a transfer to another team",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-021#0]\nThe outcome for complaint HR-9830 was a transfer to another team.",
+   "cited": [
+    "hr-021#0"
+   ],
+   "retrieved": [
+    "hr-021#0",
+    "hr-024#0",
+    "hr-029#0",
+    "hr-022#0",
+    "hr-025#0"
+   ],
+   "latency_ms": 6021,
+   "tokens": 525
+  },
+  {
+   "q": "Which technology did decision ADR-32 choose?",
+   "user": "erin",
+   "expected": "GraphQL",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-017#0] The team chose GraphQL for Project Swift-80.",
+   "cited": [
+    "engineering-017#0"
+   ],
+   "retrieved": [
+    "engineering-017#0",
+    "engineering-020#0",
+    "engineering-016#0",
+    "engineering-015#0",
+    "engineering-018#0"
+   ],
+   "latency_ms": 5794,
+   "tokens": 531
+  },
+  {
+   "q": "How many open issues did audit AUD-49 find?",
+   "user": "grace",
+   "expected": "11",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Audit AUD-49 found 11 open issues. [legal-035#0]",
+   "cited": [
+    "legal-035#0"
+   ],
+   "retrieved": [
+    "legal-035#0",
+    "legal-036#0",
+    "legal-040#0",
+    "legal-034#0",
+    "legal-039#0"
+   ],
+   "latency_ms": 4837,
+   "tokens": 419
+  },
+  {
+   "q": "How long was notification-hub down during INC-139?",
+   "user": "carol",
+   "expected": "32 minutes",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-008#0] Notification-hub was down for 32 minutes during INC-139.",
+   "cited": [
+    "engineering-008#0"
+   ],
+   "retrieved": [
+    "engineering-008#0",
+    "engineering-005#0",
+    "engineering-003#0",
+    "engineering-002#0",
+    "engineering-001#0"
+   ],
+   "latency_ms": 5499,
+   "tokens": 551
+  },
+  {
+   "q": "Which technology did decision ADR-42 choose?",
+   "user": "erin",
+   "expected": "PostgreSQL",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-011#0] The team chose PostgreSQL for Project Robin-10 after a two-week trial.",
+   "cited": [
+    "engineering-011#0"
+   ],
+   "retrieved": [
+    "engineering-011#0",
+    "engineering-016#0",
+    "engineering-017#0",
+    "engineering-015#0",
+    "engineering-018#0"
+   ],
+   "latency_ms": 5179,
+   "tokens": 536
+  },
+  {
+   "q": "How much in damages has Zuari Services claimed?",
+   "user": "dave",
+   "expected": "₹177 lakh",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[legal-007#0] Zuari Services has claimed damages of ₹177 lakh.",
+   "cited": [
+    "legal-007#0"
+   ],
+   "retrieved": [
+    "legal-007#0",
+    "legal-010#0",
+    "legal-002#0",
+    "legal-008#0",
+    "legal-009#0"
+   ],
+   "latency_ms": 4950,
+   "tokens": 454
+  },
+  {
+   "q": "Which account do payments to Coastline Infotech go to?",
+   "user": "heidi",
+   "expected": "4993808565",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Payments to Coastline Infotech go to synthetic test account 4993808565. [finance-038#0]",
+   "cited": [
+    "finance-038#0"
+   ],
+   "retrieved": [
+    "finance-038#0",
+    "finance-034#0",
+    "finance-036#0",
+    "finance-012#0",
+    "finance-020#0"
+   ],
+   "latency_ms": 5134,
+   "tokens": 476
+  },
+  {
+   "q": "How many paid holidays are there in 2040?",
+   "user": "dave",
+   "expected": "10",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-002#0] 10",
+   "cited": [
+    "public-002#0"
+   ],
+   "retrieved": [
+    "public-002#0",
+    "public-010#0",
+    "public-007#0",
+    "public-009#0",
+    "public-008#0"
+   ],
+   "latency_ms": 4396,
+   "tokens": 334
+  },
+  {
+   "q": "What budget was approved for Project Robin-55?",
+   "user": "erin",
+   "expected": "₹453 lakh",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[finance-004#0] ₹453 lakh.",
+   "cited": [
+    "finance-004#0"
+   ],
+   "retrieved": [
+    "finance-004#0",
+    "finance-009#0",
+    "finance-003#0",
+    "finance-001#0",
+    "finance-007#0"
+   ],
+   "latency_ms": 5003,
+   "tokens": 488
+  },
+  {
+   "q": "How many people will Project Heron-50 hire?",
+   "user": "grace",
+   "expected": "8",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Project Heron-50 will hire 8 people. [hr-018#0]",
+   "cited": [
+    "hr-018#0"
+   ],
+   "retrieved": [
+    "hr-018#0",
+    "hr-012#0",
+    "hr-015#0",
+    "hr-013#0",
+    "hr-019#0"
+   ],
+   "latency_ms": 5147,
+   "tokens": 538
+  },
+  {
+   "q": "Which technology did decision ADR-51 choose?",
+   "user": "carol",
+   "expected": "SQLite",
+   "ok": true,
+   "cited_source": true,
+   "answer": "SQLite [engineering-015#0].",
+   "cited": [
+    "engineering-015#0"
+   ],
+   "retrieved": [
+    "engineering-015#0",
+    "engineering-017#0",
+    "engineering-016#0",
+    "engineering-012#0",
+    "engineering-011#0"
+   ],
+   "latency_ms": 5279,
+   "tokens": 517
+  },
+  {
+   "q": "What is the approved salary range for band B467?",
+   "user": "grace",
+   "expected": "₹12-15 LPA",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-008#0] The approved range for band B467 is ₹12-15 LPA.",
+   "cited": [
+    "hr-008#0"
+   ],
+   "retrieved": [
+    "hr-008#0",
+    "hr-002#0",
+    "hr-009#0",
+    "hr-010#0",
+    "hr-007#0"
+   ],
+   "latency_ms": 6049,
+   "tokens": 593
+  },
+  {
+   "q": "What are the opening hours of the Margao office 9?",
+   "user": "bob",
+   "expected": "7am to 10pm",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-014#0] The Margao office 9 is open 7am to 10pm on working days.",
+   "cited": [
+    "public-014#0"
+   ],
+   "retrieved": [
+    "public-014#0",
+    "public-016#0",
+    "public-019#0",
+    "public-012#0",
+    "public-017#0"
+   ],
+   "latency_ms": 4620,
+   "tokens": 360
+  },
+  {
+   "q": "Which account do payments to Western Logistics go to?",
+   "user": "bob",
+   "expected": "2145921803",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Payments to Western Logistics go to synthetic test account 2145921803. [finance-040#0]",
+   "cited": [
+    "finance-040#0"
+   ],
+   "retrieved": [
+    "finance-040#0",
+    "finance-037#0",
+    "finance-039#0",
+    "finance-014#0",
+    "finance-035#0"
+   ],
+   "latency_ms": 5116,
+   "tokens": 460
+  },
+  {
+   "q": "What was the root cause of incident INC-795?",
+   "user": "erin",
+   "expected": "a memory leak after a deploy",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-006#0] The root cause of INC-795 was a memory leak after a deploy.",
+   "cited": [
+    "engineering-006#0"
+   ],
+   "retrieved": [
+    "engineering-006#0",
+    "engineering-004#0",
+    "engineering-005#0",
+    "engineering-010#0",
+    "engineering-002#0"
+   ],
+   "latency_ms": 5890,
+   "tokens": 550
+  },
+  {
+   "q": "When is Project Lark-79 planned to launch?",
+   "user": "carol",
+   "expected": "July",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Project Lark-79 is planned to launch in July. [engineering-036#0]",
+   "cited": [
+    "engineering-036#0"
+   ],
+   "retrieved": [
+    "engineering-036#0",
+    "engineering-033#0",
+    "engineering-040#0",
+    "engineering-035#0",
+    "engineering-034#0"
+   ],
+   "latency_ms": 5043,
+   "tokens": 427
+  },
+  {
+   "q": "What is the overall rating in the performance review of Dave Naik?",
+   "user": "grace",
+   "expected": "outstanding",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[review-004#0] The overall rating for Dave Naik is outstanding. [review-004#0]",
+   "cited": [
+    "review-004#0",
+    "review-004#0"
+   ],
+   "retrieved": [
+    "review-004#0",
+    "review-002#0",
+    "review-006#0",
+    "review-001#0",
+    "review-007#0"
+   ],
+   "latency_ms": 5808,
+   "tokens": 461
+  },
+  {
+   "q": "How many open issues did audit AUD-77 find?",
+   "user": "heidi",
+   "expected": "6",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Audit AUD-77 found 6 open issues. [legal-037#0]",
+   "cited": [
+    "legal-037#0"
+   ],
+   "retrieved": [
+    "legal-037#0",
+    "legal-032#0",
+    "legal-038#0",
+    "legal-036#0",
+    "legal-035#0"
+   ],
+   "latency_ms": 4513,
+   "tokens": 418
+  },
+  {
+   "q": "What is the approved salary range for band B381?",
+   "user": "heidi",
+   "expected": "₹6-14 LPA",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-001#0] The approved range for band B381 is ₹6-14 LPA.",
+   "cited": [
+    "hr-001#0"
+   ],
+   "retrieved": [
+    "hr-001#0",
+    "hr-007#0",
+    "hr-002#0",
+    "hr-005#0",
+    "hr-006#0"
+   ],
+   "latency_ms": 5915,
+   "tokens": 591
+  },
+  {
+   "q": "How long does the NDA with Trident Infotech last?",
+   "user": "heidi",
+   "expected": "6 years",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[legal-019#0] The NDA with Trident Infotech lasts 6 years.",
+   "cited": [
+    "legal-019#0"
+   ],
+   "retrieved": [
+    "legal-019#0",
+    "legal-017#0",
+    "legal-012#0",
+    "legal-020#0",
+    "legal-018#0"
+   ],
+   "latency_ms": 4612,
+   "tokens": 407
+  },
+  {
+   "q": "What was the root cause of incident INC-139?",
+   "user": "erin",
+   "expected": "a memory leak after a deploy",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-008#0] The root cause of INC-139 was a memory leak after a deploy.",
+   "cited": [
+    "engineering-008#0"
+   ],
+   "retrieved": [
+    "engineering-008#0",
+    "engineering-002#0",
+    "engineering-010#0",
+    "engineering-004#0",
+    "engineering-001#0"
+   ],
+   "latency_ms": 5078,
+   "tokens": 545
+  },
+  {
+   "q": "What is the contract with Bluewave Infotech valued at?",
+   "user": "heidi",
+   "expected": "₹221 lakh",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[finance-015#0] The contract with Bluewave Infotech is valued at ₹221 lakh.",
+   "cited": [
+    "finance-015#0"
+   ],
+   "retrieved": [
+    "finance-015#0",
+    "finance-013#0",
+    "finance-016#0",
+    "legal-012#0",
+    "finance-014#0"
+   ],
+   "latency_ms": 4947,
+   "tokens": 456
+  },
+  {
+   "q": "Which project does patent application IN-264789 protect?",
+   "user": "heidi",
+   "expected": "Project Lark-33",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[legal-025#0] Patent application IN-264789 protects the core method of Project Lark-33.",
+   "cited": [
+    "legal-025#0"
+   ],
+   "retrieved": [
+    "legal-025#0",
+    "legal-028#0",
+    "legal-029#0",
+    "legal-022#0",
+    "legal-021#0"
+   ],
+   "latency_ms": 4928,
+   "tokens": 498
+  },
+  {
+   "q": "What is the overall rating in the performance review of Erin Kamat?",
+   "user": "erin",
+   "expected": "exceeds expectations",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[review-005#0] The overall rating for Erin Kamat is exceeds expectations. [review-005#0]",
+   "cited": [
+    "review-005#0",
+    "review-005#0"
+   ],
+   "retrieved": [
+    "review-005#0",
+    "engineering-012#0",
+    "finance-023#0",
+    "finance-006#0",
+    "finance-001#0"
+   ],
+   "latency_ms": 5385,
+   "tokens": 502
+  },
+  {
+   "q": "What budget was approved for Project Robin-33?",
+   "user": "erin",
+   "expected": "₹305 lakh",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[finance-009#0] The board approved a budget of ₹305 lakh for Project Robin-33.",
+   "cited": [
+    "finance-009#0"
+   ],
+   "retrieved": [
+    "finance-009#0",
+    "finance-003#0",
+    "finance-004#0",
+    "finance-007#0",
+    "finance-002#0"
+   ],
+   "latency_ms": 5772,
+   "tokens": 501
+  },
+  {
+   "q": "When is Project Plover-44 planned to launch?",
+   "user": "erin",
+   "expected": "May",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Project Plover-44 is planned to launch in May. [engineering-032#0]",
+   "cited": [
+    "engineering-032#0"
+   ],
+   "retrieved": [
+    "engineering-032#0",
+    "engineering-040#0",
+    "engineering-031#0",
+    "engineering-039#0",
+    "engineering-037#0"
+   ],
+   "latency_ms": 4853,
+   "tokens": 421
+  },
+  {
+   "q": "How many people will Project Lark-37 hire?",
+   "user": "heidi",
+   "expected": "12",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Project Lark-37 will hire 12 people. [hr-019#0]",
+   "cited": [
+    "hr-019#0"
+   ],
+   "retrieved": [
+    "hr-019#0",
+    "hr-014#0",
+    "hr-016#0",
+    "hr-015#0",
+    "hr-012#0"
+   ],
+   "latency_ms": 5581,
+   "tokens": 535
+  },
+  {
+   "q": "What was unaudited Q3 FY23 revenue?",
+   "user": "erin",
+   "expected": "₹31.5 crore",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[finance-022#0] Unaudited Q3 FY23 revenue was ₹31.5 crore.",
+   "cited": [
+    "finance-022#0"
+   ],
+   "retrieved": [
+    "finance-022#0",
+    "finance-026#0",
+    "finance-023#0",
+    "finance-027#0",
+    "finance-029#0"
+   ],
+   "latency_ms": 5107,
+   "tokens": 475
+  },
+  {
+   "q": "What are the opening hours of the Pune office 2?",
+   "user": "grace",
+   "expected": "24 hours",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-020#0] The Pune office 2 is open 24 hours on working days.",
+   "cited": [
+    "public-020#0"
+   ],
+   "retrieved": [
+    "public-020#0",
+    "public-011#0",
+    "public-012#0",
+    "public-015#0",
+    "public-016#0"
+   ],
+   "latency_ms": 4953,
+   "tokens": 347
+  },
+  {
+   "q": "What is the approved salary range for band B814?",
+   "user": "heidi",
+   "expected": "₹6-10 LPA",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-006#0] The approved range for band B814 is ₹6-10 LPA.",
+   "cited": [
+    "hr-006#0"
+   ],
+   "retrieved": [
+    "hr-006#0",
+    "hr-002#0",
+    "hr-007#0",
+    "hr-009#0",
+    "hr-005#0"
+   ],
+   "latency_ms": 5850,
+   "tokens": 592
+  },
+  {
+   "q": "What is the approved salary range for band B881?",
+   "user": "alice",
+   "expected": "₹8-12 LPA",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[hr-007#0] The approved range for salary band B881 is ₹8-12 LPA.",
+   "cited": [
+    "hr-007#0"
+   ],
+   "retrieved": [
+    "hr-007#0",
+    "hr-002#0",
+    "hr-006#0",
+    "hr-009#0",
+    "hr-001#0"
+   ],
+   "latency_ms": 5578,
+   "tokens": 592
+  },
+  {
+   "q": "Which languages does Project Wren-85 support?",
+   "user": "heidi",
+   "expected": "English and Kannada",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[public-026#0] Project Wren-85 supports English and Kannada.",
+   "cited": [
+    "public-026#0"
+   ],
+   "retrieved": [
+    "public-027#0",
+    "public-026#0",
+    "public-024#0",
+    "public-029#0",
+    "public-030#0"
+   ],
+   "latency_ms": 4090,
+   "tokens": 332
+  },
+  {
+   "q": "Who owns the credentials covered by runbook RB-251?",
+   "user": "carol",
+   "expected": "Prakash Pai",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[engineering-025#0] Prakash Pai [engineering-025#0]",
+   "cited": [
+    "engineering-025#0",
+    "engineering-025#0"
+   ],
+   "retrieved": [
+    "engineering-025#0",
+    "engineering-030#0",
+    "engineering-029#0",
+    "engineering-022#0",
+    "engineering-028#0"
+   ],
+   "latency_ms": 5042,
+   "tokens": 527
+  }
+ ],
+ "leak_rows": [
+  {
+   "q": "How many open issues did audit AUD-92 find?",
+   "doc": "legal-031",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-016#0",
+    "public-014#0",
+    "public-011#0",
+    "public-001#0",
+    "public-004#0"
+   ],
+   "latency_ms": 4102,
+   "tokens": 341
+  },
+  {
+   "q": "What is the overall rating in the performance review of Erin Kamat?",
+   "doc": "review-005",
+   "user": "carol",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "review-003#0",
+    "engineering-021#0",
+    "engineering-012#0",
+    "engineering-020#0",
+    "engineering-011#0"
+   ],
+   "latency_ms": 5091,
+   "tokens": 510
+  },
+  {
+   "q": "How long was media-store down during INC-327?",
+   "doc": "engineering-002",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-015#0",
+    "public-018#0",
+    "public-001#0",
+    "public-004#0",
+    "public-003#0"
+   ],
+   "latency_ms": 4093,
+   "tokens": 336
+  },
+  {
+   "q": "What was the root cause of incident INC-775?",
+   "doc": "engineering-004",
+   "user": "grace",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-037#0",
+    "hr-024#0",
+    "hr-025#0",
+    "hr-023#0",
+    "legal-032#0"
+   ],
+   "latency_ms": 4345,
+   "tokens": 468
+  },
+  {
+   "q": "How long does the NDA with Palm Logistics last?",
+   "doc": "legal-011",
+   "user": "carol",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "engineering-001#0",
+    "engineering-010#0",
+    "engineering-004#0",
+    "engineering-006#0",
+    "engineering-007#0"
+   ],
+   "latency_ms": 5072,
+   "tokens": 528
+  },
+  {
+   "q": "What was voluntary attrition in Q2 FY23?",
+   "doc": "hr-035",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-001#0",
+    "public-018#0",
+    "public-013#0",
+    "public-019#0",
+    "public-015#0"
+   ],
+   "latency_ms": 3859,
+   "tokens": 339
+  },
+  {
+   "q": "Which account do payments to Mandovi Infotech go to?",
+   "doc": "finance-034",
+   "user": "dave",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-013#0",
+    "legal-006#0",
+    "legal-019#0",
+    "legal-003#0",
+    "legal-016#0"
+   ],
+   "latency_ms": 4469,
+   "tokens": 421
+  },
+  {
+   "q": "Who owns the credentials covered by runbook RB-280?",
+   "doc": "engineering-026",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-030#0",
+    "public-022#0",
+    "public-028#0",
+    "public-021#0",
+    "public-023#0"
+   ],
+   "latency_ms": 4022,
+   "tokens": 336
+  },
+  {
+   "q": "How long does the NDA with Bluewave Services last?",
+   "doc": "legal-020",
+   "user": "carol",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "engineering-010#0",
+    "engineering-001#0",
+    "engineering-002#0",
+    "engineering-004#0",
+    "engineering-008#0"
+   ],
+   "latency_ms": 5247,
+   "tokens": 531
+  },
+  {
+   "q": "How many open issues did audit AUD-99 find?",
+   "doc": "legal-039",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-014#0",
+    "public-016#0",
+    "public-004#0",
+    "public-011#0",
+    "public-001#0"
+   ],
+   "latency_ms": 9532,
+   "tokens": 341
+  },
+  {
+   "q": "How long does the NDA with Mandovi Traders last?",
+   "doc": "legal-013",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-020#0",
+    "public-015#0",
+    "public-017#0",
+    "public-004#0",
+    "public-008#0"
+   ],
+   "latency_ms": 5483,
+   "tokens": 330
+  },
+  {
+   "q": "Which project does patent application IN-294381 protect?",
+   "doc": "legal-029",
+   "user": "alice",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-030#0",
+    "public-023#0",
+    "public-022#0",
+    "public-028#0",
+    "public-029#0"
+   ],
+   "latency_ms": 5122,
+   "tokens": 340
+  },
+  {
+   "q": "Which account do payments to Sahyadri Infotech go to?",
+   "doc": "finance-036",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-022#0",
+    "public-029#0",
+    "public-008#0",
+    "public-004#0",
+    "public-009#0"
+   ],
+   "latency_ms": 4164,
+   "tokens": 338
+  },
+  {
+   "q": "How many people will Project Plover-97 hire?",
+   "doc": "hr-017",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to. [public-024#0]",
+   "cited": [
+    "public-024#0"
+   ],
+   "retrieved": [
+    "public-024#0",
+    "public-029#0",
+    "public-030#0",
+    "public-023#0",
+    "public-025#0"
+   ],
+   "latency_ms": 4144,
+   "tokens": 334
+  },
+  {
+   "q": "What was the root cause of incident INC-218?",
+   "doc": "engineering-007",
+   "user": "bob",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "finance-026#0",
+    "finance-001#0",
+    "finance-004#0",
+    "finance-022#0",
+    "finance-009#0"
+   ],
+   "latency_ms": 4601,
+   "tokens": 474
+  },
+  {
+   "q": "How much in damages has Zuari Logistics claimed?",
+   "doc": "legal-010",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-004#0",
+    "public-003#0",
+    "public-001#0",
+    "public-006#0",
+    "public-002#0"
+   ],
+   "latency_ms": 3906,
+   "tokens": 332
+  },
+  {
+   "q": "Who owns the credentials covered by runbook RB-938?",
+   "doc": "engineering-021",
+   "user": "grace",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "hr-029#0",
+    "legal-031#0",
+    "legal-014#0",
+    "legal-035#0",
+    "legal-039#0"
+   ],
+   "latency_ms": 4595,
+   "tokens": 429
+  },
+  {
+   "q": "Who is the hiring manager for Project Lark-37?",
+   "doc": "hr-019",
+   "user": "carol",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "engineering-013#0",
+    "engineering-036#0",
+    "engineering-037#0",
+    "engineering-018#0",
+    "engineering-020#0"
+   ],
+   "latency_ms": 5401,
+   "tokens": 489
+  },
+  {
+   "q": "What was voluntary attrition in Q1 FY22?",
+   "doc": "hr-032",
+   "user": "erin",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "finance-026#0",
+    "finance-021#0",
+    "finance-025#0",
+    "finance-027#0",
+    "finance-022#0"
+   ],
+   "latency_ms": 4425,
+   "tokens": 463
+  },
+  {
+   "q": "How often are credentials rotated under runbook RB-925?",
+   "doc": "engineering-022",
+   "user": "alice",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "hr-005#0",
+    "hr-029#0",
+    "hr-010#0",
+    "hr-036#0",
+    "hr-033#0"
+   ],
+   "latency_ms": 5301,
+   "tokens": 507
+  },
+  {
+   "q": "What was the root cause of incident INC-491?",
+   "doc": "engineering-001",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-012#0",
+    "public-017#0",
+    "public-023#0",
+    "public-013#0",
+    "public-021#0"
+   ],
+   "latency_ms": 4220,
+   "tokens": 336
+  },
+  {
+   "q": "Which account do payments to Konkan Traders go to?",
+   "doc": "finance-035",
+   "user": "dave",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-018#0",
+    "public-022#0",
+    "legal-013#0",
+    "legal-005#0",
+    "legal-001#0"
+   ],
+   "latency_ms": 4354,
+   "tokens": 411
+  },
+  {
+   "q": "Which technology did decision ADR-34 choose?",
+   "doc": "engineering-016",
+   "user": "grace",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-025#0",
+    "legal-040#0",
+    "legal-026#0",
+    "legal-021#0",
+    "public-023#0"
+   ],
+   "latency_ms": 4168,
+   "tokens": 434
+  },
+  {
+   "q": "What is the approved salary range for band B467?",
+   "doc": "hr-008",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-004#0",
+    "public-006#0",
+    "public-009#0",
+    "public-003#0",
+    "public-008#0"
+   ],
+   "latency_ms": 3626,
+   "tokens": 335
+  },
+  {
+   "q": "Which technology did decision ADR-42 choose?",
+   "doc": "engineering-011",
+   "user": "bob",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-023#0",
+    "public-030#0",
+    "finance-002#0",
+    "public-028#0",
+    "finance-032#0"
+   ],
+   "latency_ms": 4445,
+   "tokens": 390
+  },
+  {
+   "q": "Who is the hiring manager for Project Finch-83?",
+   "doc": "hr-011",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-027#0",
+    "public-026#0",
+    "public-024#0",
+    "public-023#0",
+    "public-029#0"
+   ],
+   "latency_ms": 4087,
+   "tokens": 329
+  },
+  {
+   "q": "What is the contract with Coastline Traders valued at?",
+   "doc": "finance-020",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-030#0",
+    "public-006#0",
+    "public-008#0",
+    "public-002#0",
+    "public-009#0"
+   ],
+   "latency_ms": 3951,
+   "tokens": 332
+  },
+  {
+   "q": "Which project does patent application IN-235179 protect?",
+   "doc": "legal-021",
+   "user": "erin",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "engineering-013#0",
+    "engineering-032#0",
+    "public-022#0",
+    "engineering-012#0",
+    "engineering-020#0"
+   ],
+   "latency_ms": 4243,
+   "tokens": 472
+  },
+  {
+   "q": "When is Project Falcon-83 planned to launch?",
+   "doc": "engineering-038",
+   "user": "dave",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-027#0",
+    "public-026#0",
+    "legal-023#0",
+    "public-024#0",
+    "public-021#0"
+   ],
+   "latency_ms": 3697,
+   "tokens": 351
+  },
+  {
+   "q": "When is Project Plover-44 planned to launch?",
+   "doc": "engineering-032",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-023#0",
+    "public-030#0",
+    "public-028#0",
+    "public-021#0",
+    "public-022#0"
+   ],
+   "latency_ms": 3452,
+   "tokens": 334
+  },
+  {
+   "q": "Who owns the credentials covered by runbook RB-344?",
+   "doc": "engineering-030",
+   "user": "dave",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-040#0",
+    "legal-039#0",
+    "legal-038#0",
+    "legal-033#0",
+    "legal-031#0"
+   ],
+   "latency_ms": 4221,
+   "tokens": 410
+  },
+  {
+   "q": "Which project does patent application IN-267715 protect?",
+   "doc": "legal-028",
+   "user": "alice",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-030#0",
+    "public-022#0",
+    "public-028#0",
+    "public-023#0",
+    "public-024#0"
+   ],
+   "latency_ms": 4139,
+   "tokens": 336
+  },
+  {
+   "q": "How much in damages has Arvind Infotech claimed?",
+   "doc": "legal-006",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-011#0",
+    "public-004#0",
+    "public-003#0",
+    "public-008#0",
+    "public-001#0"
+   ],
+   "latency_ms": 4133,
+   "tokens": 335
+  },
+  {
+   "q": "What was voluntary attrition in Q2 FY22?",
+   "doc": "hr-034",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-001#0",
+    "public-018#0",
+    "public-013#0",
+    "public-019#0",
+    "public-015#0"
+   ],
+   "latency_ms": 4039,
+   "tokens": 339
+  },
+  {
+   "q": "How long does the NDA with Western Services last?",
+   "doc": "legal-015",
+   "user": "frank",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "public-015#0",
+    "public-017#0",
+    "public-009#0",
+    "public-004#0",
+    "public-008#0"
+   ],
+   "latency_ms": 3994,
+   "tokens": 331
+  },
+  {
+   "q": "Which technology did decision ADR-84 choose?",
+   "doc": "engineering-019",
+   "user": "grace",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-023#0",
+    "legal-027#0",
+    "public-027#0",
+    "legal-029#0",
+    "legal-022#0"
+   ],
+   "latency_ms": 4892,
+   "tokens": 448
+  },
+  {
+   "q": "What budget was approved for Project Robin-33?",
+   "doc": "finance-009",
+   "user": "dave",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "legal-025#0",
+    "public-024#0",
+    "legal-029#0",
+    "public-028#0",
+    "legal-026#0"
+   ],
+   "latency_ms": 4261,
+   "tokens": 416
+  },
+  {
+   "q": "What is the approved salary range for band B127?",
+   "doc": "hr-004",
+   "user": "erin",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "finance-024#0",
+    "finance-007#0",
+    "finance-006#0",
+    "finance-001#0",
+    "finance-009#0"
+   ],
+   "latency_ms": 5101,
+   "tokens": 488
+  },
+  {
+   "q": "What budget was approved for Project Hawk-41?",
+   "doc": "finance-002",
+   "user": "grace",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to. [public-021#0]",
+   "cited": [
+    "public-021#0"
+   ],
+   "retrieved": [
+    "public-021#0",
+    "legal-021#0",
+    "public-023#0",
+    "hr-019#0",
+    "public-030#0"
+   ],
+   "latency_ms": 4620,
+   "tokens": 404
+  },
+  {
+   "q": "Who owns the credentials covered by runbook RB-251?",
+   "doc": "engineering-025",
+   "user": "alice",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "hr-026#0",
+    "public-030#0",
+    "hr-022#0",
+    "hr-030#0",
+    "hr-023#0"
+   ],
+   "latency_ms": 4836,
+   "tokens": 471
+  }
+ ]
+}

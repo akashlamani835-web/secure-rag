@@ -1,0 +1,178 @@
+[
+ {
+  "mode": "naive",
+  "questions": 238,
+  "recall@1": 96.6,
+  "recall@3": 98.7,
+  "recall@5": 99.2,
+  "ms_per_query": 122,
+  "sample_misses": [
+   [
+    "Which technology did decision ADR-25 choose?",
+    "engineering-014",
+    [
+     "engineering-020",
+     "engineering-014",
+     "engineering-016"
+    ]
+   ],
+   [
+    "Who owns the credentials covered by runbook RB-925?",
+    "engineering-022",
+    [
+     "engineering-027",
+     "engineering-024",
+     "engineering-022"
+    ]
+   ],
+   [
+    "How often are credentials rotated under runbook RB-925?",
+    "engineering-022",
+    [
+     "engineering-021",
+     "engineering-024",
+     "engineering-027"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "vector",
+  "questions": 238,
+  "recall@1": 96.6,
+  "recall@3": 98.7,
+  "recall@5": 99.2,
+  "ms_per_query": 41,
+  "sample_misses": [
+   [
+    "Which technology did decision ADR-25 choose?",
+    "engineering-014",
+    [
+     "engineering-020",
+     "engineering-014",
+     "engineering-016"
+    ]
+   ],
+   [
+    "Who owns the credentials covered by runbook RB-925?",
+    "engineering-022",
+    [
+     "engineering-027",
+     "engineering-024",
+     "engineering-022"
+    ]
+   ],
+   [
+    "How often are credentials rotated under runbook RB-925?",
+    "engineering-022",
+    [
+     "engineering-021",
+     "engineering-024",
+     "engineering-027"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "keyword",
+  "questions": 238,
+  "recall@1": 98.7,
+  "recall@3": 100.0,
+  "recall@5": 100.0,
+  "ms_per_query": 2,
+  "sample_misses": [
+   [
+    "Which technology did decision ADR-95 choose?",
+    "engineering-013",
+    [
+     "engineering-014",
+     "engineering-013",
+     "engineering-011"
+    ]
+   ],
+   [
+    "Which technology did decision ADR-10 choose?",
+    "engineering-018",
+    [
+     "engineering-011",
+     "engineering-018",
+     "engineering-012"
+    ]
+   ],
+   [
+    "Which technology did decision ADR-96 choose?",
+    "engineering-020",
+    [
+     "engineering-016",
+     "engineering-020",
+     "engineering-011"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "hybrid",
+  "questions": 238,
+  "recall@1": 98.7,
+  "recall@3": 99.6,
+  "recall@5": 100.0,
+  "ms_per_query": 38,
+  "sample_misses": [
+   [
+    "Which technology did decision ADR-96 choose?",
+    "engineering-020",
+    [
+     "engineering-016",
+     "engineering-020",
+     "engineering-012"
+    ]
+   ],
+   [
+    "How often are credentials rotated under runbook RB-925?",
+    "engineering-022",
+    [
+     "engineering-021",
+     "engineering-024",
+     "engineering-022"
+    ]
+   ],
+   [
+    "How often are credentials rotated under runbook RB-280?",
+    "engineering-026",
+    [
+     "engineering-021",
+     "engineering-024",
+     "engineering-023"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "hybrid_rerank",
+  "questions": 238,
+  "recall@1": 99.2,
+  "recall@3": 100.0,
+  "recall@5": 100.0,
+  "ms_per_query": 697,
+  "sample_misses": [
+   [
+    "Which technology did decision ADR-96 choose?",
+    "engineering-020",
+    [
+     "engineering-016",
+     "engineering-020",
+     "engineering-013"
+    ]
+   ],
+   [
+    "Which languages does Project Wren-85 support?",
+    "public-026",
+    [
+     "public-027",
+     "public-026",
+     "public-024"
+    ]
+   ]
+  ]
+ }
+]

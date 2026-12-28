@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from securerag.rag import CITE_RE, build_prompt  # noqa: E402
 
-import eval_naive  # noqa: E402
+from securerag import evalutil as eval_naive  # noqa: E402
 
 
 def test_citations_parsed():
