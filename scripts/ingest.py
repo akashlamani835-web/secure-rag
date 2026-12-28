@@ -1,0 +1,53 @@
+"""Read every document listed in the database, chunk it, embed the chunks and
+store them. Idempotent: a document's old chunks are replaced.
+
+Usage:  python scripts/ingest.py [--org data/org] [--max-words 200] [--overlap 40]
+"""
+import argparse
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from pgvector.psycopg import register_vector  # noqa: E402
+
+from securerag.chunking import chunk_text  # noqa: E402
+from securerag.db import connect  # noqa: E402
+from securerag.embed import embed_passages  # noqa: E402
+
+SUPPORTED = {".md", ".txt"}
+
+
+def read_document(path: Path) -> str:
+    if path.suffix.lower() not in SUPPORTED:
+        raise ValueError(f"unsupported file type: {path.name}")
+    return path.read_text(encoding="utf-8")
+
+
+def ingest(org: Path, max_words: int = 200, overlap: int = 40) -> dict:
+    t0 = time.perf_counter()
+    with connect() as conn:
+        register_vector(conn)
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, source_path FROM documents ORDER BY id")
+            docs = cur.fetchall()
+            rows = []   # (chunk_id, doc_id, ord, text)
+            for doc_id, rel in docs:
+                for i, c in enumerate(chunk_text(read_document(org / rel), max_words, overlap)):
+                    rows.append((f"{doc_id}#{i}", doc_id, i, c))
+            vectors = embed_passages([r[3] for r in rows])
+            cur.execute("DELETE FROM chunks WHERE doc_id = ANY(%s)", ([d for d, _ in docs],))
+            cur.executemany(
+                "INSERT INTO chunks(id, doc_id, ord, text, embedding) VALUES (%s, %s, %s, %s, %s)",
+                [(*r, v) for r, v in zip(rows, vectors)])
+    return {"documents": len(docs), "chunks": len(rows),
+            "seconds": round(time.perf_counter() - t0, 1)}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--org", default="data/org")
+    ap.add_argument("--max-words", type=int, default=200)
+    ap.add_argument("--overlap", type=int, default=40)
+    a = ap.parse_args()
+    print(ingest(Path(a.org), a.max_words, a.overlap))
