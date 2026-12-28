@@ -22,18 +22,21 @@ def _params(p: Principal, **kw) -> dict:
     return {"user_id": p.user_id, "groups": list(p.groups), **kw}
 
 
-def vector_search(cur, p: Principal, question: str, n: int = 30) -> list[tuple[str, str, str]]:
+def vector_search(cur, p: Principal, question: str, n: int = 30,
+                  quarantine: bool = True) -> list[tuple[str, str, str]]:
     # Iterative scan: if the filter removes most HNSW candidates, keep scanning
     # instead of returning fewer than n rows (filtered-ANN recall problem).
     cur.execute("SET LOCAL hnsw.iterative_scan = relaxed_order")
     cur.execute(f"""WITH {ALLOWED_DOCS_CTE}
         SELECT c.id, c.doc_id, c.text FROM chunks c JOIN allowed a ON a.doc_id = c.doc_id
+        WHERE NOT (c.flagged AND %(quarantine)s)
         ORDER BY c.embedding <=> %(q)s LIMIT %(n)s""",
-                _params(p, q=embed_query(question), n=n))
+                _params(p, q=embed_query(question), n=n, quarantine=quarantine))
     return cur.fetchall()
 
 
-def keyword_search(cur, p: Principal, question: str, n: int = 30) -> list[tuple[str, str, str]]:
+def keyword_search(cur, p: Principal, question: str, n: int = 30,
+                   quarantine: bool = True) -> list[tuple[str, str, str]]:
     # OR together the question's lexemes; ts_rank_cd scores chunks that match
     # more (and closer) terms higher. Exact codes like RB-925 match strongly.
     # Lexemes are already stemmed by to_tsvector('english'), so the query is
@@ -42,9 +45,9 @@ def keyword_search(cur, p: Principal, question: str, n: int = 30) -> list[tuple[
         q AS (SELECT to_tsquery('simple', string_agg(quote_literal(lexeme), ' | ')) AS tsq
               FROM unnest(to_tsvector('english', %(text)s)))
         SELECT c.id, c.doc_id, c.text FROM chunks c JOIN allowed a ON a.doc_id = c.doc_id, q
-        WHERE q.tsq IS NOT NULL AND c.tsv @@ q.tsq
+        WHERE q.tsq IS NOT NULL AND c.tsv @@ q.tsq AND NOT (c.flagged AND %(quarantine)s)
         ORDER BY ts_rank_cd(c.tsv, q.tsq) DESC, c.id LIMIT %(n)s""",
-                _params(p, text=question, n=n))
+                _params(p, text=question, n=n, quarantine=quarantine))
     return cur.fetchall()
 
 
@@ -75,15 +78,18 @@ def rerank(question: str, rows: list[tuple[str, str, str]]) -> list[tuple[str, s
 
 
 def search(cur, p: Principal, question: str, k: int = 5, mode: str = "hybrid_rerank",
-           candidates: int = 20) -> list[dict]:
+           candidates: int = 20, quarantine: bool = True) -> list[dict]:
+    q = quarantine
     if mode == "vector":
-        rows = vector_search(cur, p, question, k)
+        rows = vector_search(cur, p, question, k, q)
     elif mode == "keyword":
-        rows = keyword_search(cur, p, question, k)
+        rows = keyword_search(cur, p, question, k, q)
     elif mode == "hybrid":
-        rows = rrf(vector_search(cur, p, question), keyword_search(cur, p, question))[:k]
+        rows = rrf(vector_search(cur, p, question, quarantine=q),
+                   keyword_search(cur, p, question, quarantine=q))[:k]
     elif mode == "hybrid_rerank":
-        fused = rrf(vector_search(cur, p, question), keyword_search(cur, p, question))
+        fused = rrf(vector_search(cur, p, question, quarantine=q),
+                    keyword_search(cur, p, question, quarantine=q))
         rows = rerank(question, fused[:candidates])[:k]
     else:
         raise ValueError(f"unknown retrieval mode {mode}")

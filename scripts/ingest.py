@@ -14,6 +14,8 @@ from pgvector.psycopg import register_vector  # noqa: E402
 from securerag.chunking import chunk_text  # noqa: E402
 from securerag.db import connect  # noqa: E402
 from securerag.embed import embed_passages  # noqa: E402
+from securerag.injection import detect  # noqa: E402
+from securerag.migrate import migrate  # noqa: E402
 
 SUPPORTED = {".md", ".txt"}
 
@@ -38,9 +40,11 @@ def ingest(org: Path, max_words: int = 200, overlap: int = 40) -> dict:
             vectors = embed_passages([r[3] for r in rows])
             cur.execute("DELETE FROM chunks WHERE doc_id = ANY(%s)", ([d for d, _ in docs],))
             cur.executemany(
-                "INSERT INTO chunks(id, doc_id, ord, text, embedding) VALUES (%s, %s, %s, %s, %s)",
-                [(*r, v) for r, v in zip(rows, vectors)])
+                "INSERT INTO chunks(id, doc_id, ord, text, embedding, flagged, flag_reasons) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                [(*r, v, bool(detect(r[3])), detect(r[3])) for r, v in zip(rows, vectors)])
     return {"documents": len(docs), "chunks": len(rows),
+            "flagged": sum(bool(detect(r[3])) for r in rows),
             "seconds": round(time.perf_counter() - t0, 1)}
 
 
@@ -50,4 +54,5 @@ if __name__ == "__main__":
     ap.add_argument("--max-words", type=int, default=200)
     ap.add_argument("--overlap", type=int, default=40)
     a = ap.parse_args()
+    migrate()   # here, not inside ingest(): a migration needs exclusive table locks
     print(ingest(Path(a.org), a.max_words, a.overlap))

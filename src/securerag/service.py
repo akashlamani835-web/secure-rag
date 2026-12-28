@@ -39,12 +39,13 @@ def _public_response(text: str, chunks: list[dict], cited: list[str]) -> dict:
     return {"answer": text, "citations": citations}
 
 
-def ask(conn, token: str, question: str, use_cache: bool = True) -> dict:
+def ask(conn, token: str, question: str, use_cache: bool = True,
+        quarantine: bool = True) -> dict:
     t0 = time.perf_counter()
     user_id = verify_token(token)                       # raises AuthError
     with conn.cursor() as cur:
         p = resolve(cur, user_id)                       # raises AuthError
-        key = cache_key(question, p, _data_version(cur))
+        key = cache_key(question, p, _data_version(cur)) + ("" if quarantine else ":noq")
 
         hit = None
         if use_cache:
@@ -58,7 +59,7 @@ def ask(conn, token: str, question: str, use_cache: bool = True) -> dict:
             response, eligible, reason, tokens = hit, [], None, 0   # cache_hit column says why
             used = [c["chunk_id"] for c in hit["citations"]]
         else:
-            r = rag.answer(cur, question, user_id, mode="secure")
+            r = rag.answer(cur, question, user_id, mode="secure", quarantine=quarantine)
             response = _public_response(r["answer"], r["chunks"], r["cited"])
             eligible, used, reason, tokens = r["retrieved"], r["cited"], r["refusal_reason"], r["tokens"]
             if use_cache:

@@ -71,13 +71,13 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
 
 
 def answer(cur, question: str, user_id: str | None = None, mode: str = "naive",
-           k: int = 5, retrieval: str = "hybrid_rerank") -> dict:
+           k: int = 5, retrieval: str = "hybrid_rerank", quarantine: bool = True) -> dict:
     t0 = time.perf_counter()
     if mode == "naive":
         chunks = retrieve_naive(cur, question, k)      # user_id ignored: the bug we measure
     elif mode == "secure":
         principal = resolve(cur, user_id)              # raises AuthError for unknown users
-        chunks = search(cur, principal, question, k, retrieval)
+        chunks = search(cur, principal, question, k, retrieval, quarantine=quarantine)
     else:
         raise ValueError(f"unknown mode {mode}")
 
