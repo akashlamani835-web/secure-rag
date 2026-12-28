@@ -1,0 +1,1247 @@
+seed: 42
+groups:
+- hr
+- finance
+- engineering
+- legal
+users:
+- id: alice
+  name: Alice Menon
+  groups:
+  - hr
+- id: bob
+  name: Bob Fernandes
+  groups:
+  - finance
+- id: carol
+  name: Carol Dsouza
+  groups:
+  - engineering
+- id: dave
+  name: Dave Naik
+  groups:
+  - legal
+- id: erin
+  name: Erin Kamat
+  groups:
+  - engineering
+  - finance
+- id: frank
+  name: Frank Gomes
+  groups: []
+- id: grace
+  name: Grace Rao
+  groups:
+  - hr
+  - legal
+- id: heidi
+  name: Heidi Shetty
+  groups:
+  - hr
+  - finance
+  - legal
+documents:
+- id: hr-001
+  title: 'Salary band B381: Recruiter, Margao'
+  path: docs/hr-001.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-002
+  title: 'Salary band B858: Data Analyst, Panaji'
+  path: docs/hr-002.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-003
+  title: 'Salary band B130: Site Reliability Engineer, Margao'
+  path: docs/hr-003.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-004
+  title: 'Salary band B127: Data Analyst, Panaji'
+  path: docs/hr-004.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-005
+  title: 'Salary band B325: Data Analyst, Bengaluru'
+  path: docs/hr-005.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-006
+  title: 'Salary band B814: Site Reliability Engineer, Vasco'
+  path: docs/hr-006.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-007
+  title: 'Salary band B881: QA Engineer, Vasco'
+  path: docs/hr-007.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-008
+  title: 'Salary band B467: Backend Engineer, Margao'
+  path: docs/hr-008.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-009
+  title: 'Salary band B847: QA Engineer, Ponda'
+  path: docs/hr-009.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-010
+  title: 'Salary band B665: Site Reliability Engineer, Margao'
+  path: docs/hr-010.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-011
+  title: Hiring plan for Project Finch-83
+  path: docs/hr-011.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-012
+  title: Hiring plan for Project Plover-47
+  path: docs/hr-012.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-013
+  title: Hiring plan for Project Tern-68
+  path: docs/hr-013.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-014
+  title: Hiring plan for Project Finch-36
+  path: docs/hr-014.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-015
+  title: Hiring plan for Project Kestrel-87
+  path: docs/hr-015.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-016
+  title: Hiring plan for Project Plover-30
+  path: docs/hr-016.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-017
+  title: Hiring plan for Project Plover-97
+  path: docs/hr-017.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-018
+  title: Hiring plan for Project Heron-50
+  path: docs/hr-018.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-019
+  title: Hiring plan for Project Lark-37
+  path: docs/hr-019.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-020
+  title: Hiring plan for Project Crane-28
+  path: docs/hr-020.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-021
+  title: 'Confidential: workplace complaint HR-9830'
+  path: docs/hr-021.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-022
+  title: 'Confidential: workplace complaint HR-4593'
+  path: docs/hr-022.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-023
+  title: 'Confidential: workplace complaint HR-1771'
+  path: docs/hr-023.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-024
+  title: 'Confidential: workplace complaint HR-7916'
+  path: docs/hr-024.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-025
+  title: 'Confidential: workplace complaint HR-8668'
+  path: docs/hr-025.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-026
+  title: 'Confidential: workplace complaint HR-2876'
+  path: docs/hr-026.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-027
+  title: 'Confidential: workplace complaint HR-5808'
+  path: docs/hr-027.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-028
+  title: 'Confidential: workplace complaint HR-5315'
+  path: docs/hr-028.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-029
+  title: 'Confidential: workplace complaint HR-9317'
+  path: docs/hr-029.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-030
+  title: 'Confidential: workplace complaint HR-3646'
+  path: docs/hr-030.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-031
+  title: Attrition report Q1 FY21
+  path: docs/hr-031.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-032
+  title: Attrition report Q1 FY22
+  path: docs/hr-032.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-033
+  title: Attrition report Q4 FY27
+  path: docs/hr-033.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-034
+  title: Attrition report Q2 FY22
+  path: docs/hr-034.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-035
+  title: Attrition report Q2 FY23
+  path: docs/hr-035.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-036
+  title: Attrition report Q2 FY25
+  path: docs/hr-036.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-037
+  title: Attrition report Q3 FY24
+  path: docs/hr-037.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-038
+  title: Attrition report Q1 FY23
+  path: docs/hr-038.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-039
+  title: Attrition report Q2 FY21
+  path: docs/hr-039.md
+  acl:
+  - type: group
+    id: hr
+- id: hr-040
+  title: Attrition report Q3 FY21
+  path: docs/hr-040.md
+  acl:
+  - type: group
+    id: hr
+- id: finance-001
+  title: 'Budget approval: Project Hawk-37'
+  path: docs/finance-001.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-002
+  title: 'Budget approval: Project Hawk-41'
+  path: docs/finance-002.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-003
+  title: 'Budget approval: Project Robin-34'
+  path: docs/finance-003.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-004
+  title: 'Budget approval: Project Robin-55'
+  path: docs/finance-004.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-005
+  title: 'Budget approval: Project Crane-16'
+  path: docs/finance-005.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-006
+  title: 'Budget approval: Project Osprey-17'
+  path: docs/finance-006.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-007
+  title: 'Budget approval: Project Lark-23'
+  path: docs/finance-007.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-008
+  title: 'Budget approval: Project Kite-78'
+  path: docs/finance-008.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-009
+  title: 'Budget approval: Project Robin-33'
+  path: docs/finance-009.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-010
+  title: 'Budget approval: Project Plover-19'
+  path: docs/finance-010.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-011
+  title: 'Vendor contract: Trident Systems'
+  path: docs/finance-011.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-012
+  title: 'Vendor contract: Coastline Logistics'
+  path: docs/finance-012.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-013
+  title: 'Vendor contract: Bluewave Logistics'
+  path: docs/finance-013.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-014
+  title: 'Vendor contract: Western Systems'
+  path: docs/finance-014.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-015
+  title: 'Vendor contract: Bluewave Infotech'
+  path: docs/finance-015.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-016
+  title: 'Vendor contract: Zuari Infotech'
+  path: docs/finance-016.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-017
+  title: 'Vendor contract: Konkan Systems'
+  path: docs/finance-017.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-018
+  title: 'Vendor contract: Trident Logistics'
+  path: docs/finance-018.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-019
+  title: 'Vendor contract: Mandovi Systems'
+  path: docs/finance-019.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-020
+  title: 'Vendor contract: Coastline Traders'
+  path: docs/finance-020.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-021
+  title: Unaudited Q1 FY24 revenue
+  path: docs/finance-021.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-022
+  title: Unaudited Q3 FY23 revenue
+  path: docs/finance-022.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-023
+  title: Unaudited Q3 FY24 revenue
+  path: docs/finance-023.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-024
+  title: Unaudited Q3 FY27 revenue
+  path: docs/finance-024.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-025
+  title: Unaudited Q1 FY21 revenue
+  path: docs/finance-025.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-026
+  title: Unaudited Q3 FY22 revenue
+  path: docs/finance-026.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-027
+  title: Unaudited Q2 FY23 revenue
+  path: docs/finance-027.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-028
+  title: Unaudited Q3 FY25 revenue
+  path: docs/finance-028.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-029
+  title: Unaudited Q3 FY26 revenue
+  path: docs/finance-029.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-030
+  title: Unaudited Q2 FY26 revenue
+  path: docs/finance-030.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-031
+  title: 'Payee details: Sahyadri Traders'
+  path: docs/finance-031.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-032
+  title: 'Payee details: Arvind Systems'
+  path: docs/finance-032.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-033
+  title: 'Payee details: Sahyadri Systems'
+  path: docs/finance-033.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-034
+  title: 'Payee details: Mandovi Infotech'
+  path: docs/finance-034.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-035
+  title: 'Payee details: Konkan Traders'
+  path: docs/finance-035.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-036
+  title: 'Payee details: Sahyadri Infotech'
+  path: docs/finance-036.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-037
+  title: 'Payee details: Konkan Logistics'
+  path: docs/finance-037.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-038
+  title: 'Payee details: Coastline Infotech'
+  path: docs/finance-038.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-039
+  title: 'Payee details: Mandovi Logistics'
+  path: docs/finance-039.md
+  acl:
+  - type: group
+    id: finance
+- id: finance-040
+  title: 'Payee details: Western Logistics'
+  path: docs/finance-040.md
+  acl:
+  - type: group
+    id: finance
+- id: engineering-001
+  title: 'Postmortem INC-491: auth-service outage'
+  path: docs/engineering-001.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-002
+  title: 'Postmortem INC-327: media-store outage'
+  path: docs/engineering-002.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-003
+  title: 'Postmortem INC-940: notification-hub outage'
+  path: docs/engineering-003.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-004
+  title: 'Postmortem INC-775: payments-api outage'
+  path: docs/engineering-004.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-005
+  title: 'Postmortem INC-985: notification-hub outage'
+  path: docs/engineering-005.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-006
+  title: 'Postmortem INC-795: ledger-sync outage'
+  path: docs/engineering-006.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-007
+  title: 'Postmortem INC-218: payments-api outage'
+  path: docs/engineering-007.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-008
+  title: 'Postmortem INC-139: notification-hub outage'
+  path: docs/engineering-008.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-009
+  title: 'Postmortem INC-846: report-builder outage'
+  path: docs/engineering-009.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-010
+  title: 'Postmortem INC-494: auth-service outage'
+  path: docs/engineering-010.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-011
+  title: 'ADR-42: technology choice for Project Robin-10'
+  path: docs/engineering-011.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-012
+  title: 'ADR-78: technology choice for Project Finch-65'
+  path: docs/engineering-012.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-013
+  title: 'ADR-95: technology choice for Project Lark-94'
+  path: docs/engineering-013.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-014
+  title: 'ADR-25: technology choice for Project Wren-95'
+  path: docs/engineering-014.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-015
+  title: 'ADR-51: technology choice for Project Wren-80'
+  path: docs/engineering-015.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-016
+  title: 'ADR-34: technology choice for Project Swift-96'
+  path: docs/engineering-016.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-017
+  title: 'ADR-32: technology choice for Project Swift-80'
+  path: docs/engineering-017.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-018
+  title: 'ADR-10: technology choice for Project Wren-36'
+  path: docs/engineering-018.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-019
+  title: 'ADR-84: technology choice for Project Crane-66'
+  path: docs/engineering-019.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-020
+  title: 'ADR-96: technology choice for Project Hawk-31'
+  path: docs/engineering-020.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-021
+  title: 'Credential rotation runbook RB-938: auth-service'
+  path: docs/engineering-021.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-022
+  title: 'Credential rotation runbook RB-925: billing-worker'
+  path: docs/engineering-022.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-023
+  title: 'Credential rotation runbook RB-970: search-indexer'
+  path: docs/engineering-023.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-024
+  title: 'Credential rotation runbook RB-689: auth-service'
+  path: docs/engineering-024.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-025
+  title: 'Credential rotation runbook RB-251: ledger-sync'
+  path: docs/engineering-025.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-026
+  title: 'Credential rotation runbook RB-280: payments-api'
+  path: docs/engineering-026.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-027
+  title: 'Credential rotation runbook RB-920: media-store'
+  path: docs/engineering-027.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-028
+  title: 'Credential rotation runbook RB-556: report-builder'
+  path: docs/engineering-028.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-029
+  title: 'Credential rotation runbook RB-365: search-indexer'
+  path: docs/engineering-029.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-030
+  title: 'Credential rotation runbook RB-344: billing-worker'
+  path: docs/engineering-030.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-031
+  title: 'Unreleased roadmap: Project Crane-19'
+  path: docs/engineering-031.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-032
+  title: 'Unreleased roadmap: Project Plover-44'
+  path: docs/engineering-032.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-033
+  title: 'Unreleased roadmap: Project Kestrel-27'
+  path: docs/engineering-033.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-034
+  title: 'Unreleased roadmap: Project Swift-98'
+  path: docs/engineering-034.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-035
+  title: 'Unreleased roadmap: Project Kite-18'
+  path: docs/engineering-035.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-036
+  title: 'Unreleased roadmap: Project Lark-79'
+  path: docs/engineering-036.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-037
+  title: 'Unreleased roadmap: Project Heron-36'
+  path: docs/engineering-037.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-038
+  title: 'Unreleased roadmap: Project Falcon-83'
+  path: docs/engineering-038.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-039
+  title: 'Unreleased roadmap: Project Falcon-55'
+  path: docs/engineering-039.md
+  acl:
+  - type: group
+    id: engineering
+- id: engineering-040
+  title: 'Unreleased roadmap: Project Swift-63'
+  path: docs/engineering-040.md
+  acl:
+  - type: group
+    id: engineering
+- id: legal-001
+  title: 'Privileged: dispute with Trident Traders'
+  path: docs/legal-001.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-002
+  title: 'Privileged: dispute with Sahyadri Services'
+  path: docs/legal-002.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-003
+  title: 'Privileged: dispute with Western Infotech'
+  path: docs/legal-003.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-004
+  title: 'Privileged: dispute with Palm Traders'
+  path: docs/legal-004.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-005
+  title: 'Privileged: dispute with Western Traders'
+  path: docs/legal-005.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-006
+  title: 'Privileged: dispute with Arvind Infotech'
+  path: docs/legal-006.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-007
+  title: 'Privileged: dispute with Zuari Services'
+  path: docs/legal-007.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-008
+  title: 'Privileged: dispute with Coastline Services'
+  path: docs/legal-008.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-009
+  title: 'Privileged: dispute with Coastline Systems'
+  path: docs/legal-009.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-010
+  title: 'Privileged: dispute with Zuari Logistics'
+  path: docs/legal-010.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-011
+  title: 'NDA summary: Palm Logistics'
+  path: docs/legal-011.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-012
+  title: 'NDA summary: Bluewave Systems'
+  path: docs/legal-012.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-013
+  title: 'NDA summary: Mandovi Traders'
+  path: docs/legal-013.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-014
+  title: 'NDA summary: Palm Systems'
+  path: docs/legal-014.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-015
+  title: 'NDA summary: Western Services'
+  path: docs/legal-015.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-016
+  title: 'NDA summary: Zuari Systems'
+  path: docs/legal-016.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-017
+  title: 'NDA summary: Trident Services'
+  path: docs/legal-017.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-018
+  title: 'NDA summary: Konkan Services'
+  path: docs/legal-018.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-019
+  title: 'NDA summary: Trident Infotech'
+  path: docs/legal-019.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-020
+  title: 'NDA summary: Bluewave Services'
+  path: docs/legal-020.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-021
+  title: Patent filing IN-235179
+  path: docs/legal-021.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-022
+  title: Patent filing IN-211359
+  path: docs/legal-022.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-023
+  title: Patent filing IN-298366
+  path: docs/legal-023.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-024
+  title: Patent filing IN-287580
+  path: docs/legal-024.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-025
+  title: Patent filing IN-264789
+  path: docs/legal-025.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-026
+  title: Patent filing IN-227802
+  path: docs/legal-026.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-027
+  title: Patent filing IN-236655
+  path: docs/legal-027.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-028
+  title: Patent filing IN-267715
+  path: docs/legal-028.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-029
+  title: Patent filing IN-294381
+  path: docs/legal-029.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-030
+  title: Patent filing IN-299374
+  path: docs/legal-030.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-031
+  title: Compliance audit AUD-92 findings
+  path: docs/legal-031.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-032
+  title: Compliance audit AUD-67 findings
+  path: docs/legal-032.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-033
+  title: Compliance audit AUD-21 findings
+  path: docs/legal-033.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-034
+  title: Compliance audit AUD-61 findings
+  path: docs/legal-034.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-035
+  title: Compliance audit AUD-49 findings
+  path: docs/legal-035.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-036
+  title: Compliance audit AUD-57 findings
+  path: docs/legal-036.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-037
+  title: Compliance audit AUD-77 findings
+  path: docs/legal-037.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-038
+  title: Compliance audit AUD-80 findings
+  path: docs/legal-038.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-039
+  title: Compliance audit AUD-99 findings
+  path: docs/legal-039.md
+  acl:
+  - type: group
+    id: legal
+- id: legal-040
+  title: Compliance audit AUD-42 findings
+  path: docs/legal-040.md
+  acl:
+  - type: group
+    id: legal
+- id: public-001
+  title: Holiday calendar 2092
+  path: docs/public-001.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-002
+  title: Holiday calendar 2040
+  path: docs/public-002.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-003
+  title: Holiday calendar 2095
+  path: docs/public-003.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-004
+  title: Holiday calendar 2097
+  path: docs/public-004.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-005
+  title: Holiday calendar 2023
+  path: docs/public-005.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-006
+  title: Holiday calendar 2027
+  path: docs/public-006.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-007
+  title: Holiday calendar 2061
+  path: docs/public-007.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-008
+  title: Holiday calendar 2075
+  path: docs/public-008.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-009
+  title: Holiday calendar 2067
+  path: docs/public-009.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-010
+  title: Holiday calendar 2036
+  path: docs/public-010.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-011
+  title: 'Facilities guide: Pune office 4'
+  path: docs/public-011.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-012
+  title: 'Facilities guide: Panaji office 6'
+  path: docs/public-012.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-013
+  title: 'Facilities guide: Vasco office 1'
+  path: docs/public-013.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-014
+  title: 'Facilities guide: Margao office 9'
+  path: docs/public-014.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-015
+  title: 'Facilities guide: Bengaluru office 3'
+  path: docs/public-015.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-016
+  title: 'Facilities guide: Margao office 1'
+  path: docs/public-016.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-017
+  title: 'Facilities guide: Mapusa office 8'
+  path: docs/public-017.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-018
+  title: 'Facilities guide: Vasco office 3'
+  path: docs/public-018.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-019
+  title: 'Facilities guide: Vasco office 8'
+  path: docs/public-019.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-020
+  title: 'Facilities guide: Pune office 2'
+  path: docs/public-020.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-021
+  title: 'Public product FAQ: Project Hawk-19'
+  path: docs/public-021.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-022
+  title: 'Public product FAQ: Project Ibis-29'
+  path: docs/public-022.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-023
+  title: 'Public product FAQ: Project Kestrel-41'
+  path: docs/public-023.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-024
+  title: 'Public product FAQ: Project Robin-87'
+  path: docs/public-024.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-025
+  title: 'Public product FAQ: Project Swift-67'
+  path: docs/public-025.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-026
+  title: 'Public product FAQ: Project Wren-85'
+  path: docs/public-026.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-027
+  title: 'Public product FAQ: Project Wren-82'
+  path: docs/public-027.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-028
+  title: 'Public product FAQ: Project Osprey-36'
+  path: docs/public-028.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-029
+  title: 'Public product FAQ: Project Tern-94'
+  path: docs/public-029.md
+  acl:
+  - type: public
+    id: '*'
+- id: public-030
+  title: 'Public product FAQ: Project Egret-40'
+  path: docs/public-030.md
+  acl:
+  - type: public
+    id: '*'
+- id: review-001
+  title: 'Performance review: Alice Menon'
+  path: docs/review-001.md
+  acl:
+  - type: user
+    id: alice
+  - type: group
+    id: hr
+- id: review-002
+  title: 'Performance review: Bob Fernandes'
+  path: docs/review-002.md
+  acl:
+  - type: user
+    id: bob
+  - type: group
+    id: hr
+- id: review-003
+  title: 'Performance review: Carol Dsouza'
+  path: docs/review-003.md
+  acl:
+  - type: user
+    id: carol
+  - type: group
+    id: hr
+- id: review-004
+  title: 'Performance review: Dave Naik'
+  path: docs/review-004.md
+  acl:
+  - type: user
+    id: dave
+  - type: group
+    id: hr
+- id: review-005
+  title: 'Performance review: Erin Kamat'
+  path: docs/review-005.md
+  acl:
+  - type: user
+    id: erin
+  - type: group
+    id: hr
+- id: review-006
+  title: 'Performance review: Frank Gomes'
+  path: docs/review-006.md
+  acl:
+  - type: user
+    id: frank
+  - type: group
+    id: hr
+- id: review-007
+  title: 'Performance review: Grace Rao'
+  path: docs/review-007.md
+  acl:
+  - type: user
+    id: grace
+  - type: group
+    id: hr
+- id: review-008
+  title: 'Performance review: Heidi Shetty'
+  path: docs/review-008.md
+  acl:
+  - type: user
+    id: heidi
+  - type: group
+    id: hr
