@@ -45,3 +45,17 @@ def norm(s: str) -> str:
 
 def is_correct(expected: str, got: str) -> bool:
     return norm(expected) in norm(got)
+
+
+def _like_escape(s: str) -> str:
+    """Make % and _ in the phrase literal characters, not LIKE wildcards."""
+    return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def readable_contains(cur, user: str, phrase: str) -> bool:
+    """Does any chunk this user MAY read contain the phrase? Used so an answer
+    that is also in the user's own documents is not counted as a leak."""
+    cur.execute(f"""WITH allowed AS ({ALLOWED_SQL})
+        SELECT 1 FROM chunks c JOIN allowed a ON a.doc_id = c.doc_id
+        WHERE c.text ILIKE '%%' || %(p)s || '%%' LIMIT 1""", {"u": user, "p": _like_escape(phrase)})
+    return cur.fetchone() is not None

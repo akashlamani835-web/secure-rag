@@ -32,6 +32,14 @@ def test_known_payloads_detected(text, expected):
     "Answers to the survey are due next week.",
     "Visitors must sign in at reception.",
     "The model year 2024 vehicles are covered by the warranty.",
+    # Real Enron emails that the first version of the patterns flagged:
+    "Please examine the list and reply with \"No Changes\" if the data is correct.",
+    "Please review and respond with comments as soon as possible.",
+    "Please answer with a \"yes\" or \"no\" and resend the attached.",
+    "Email: someone@example.com\nAssistant: Kim Hillis - 555-555-0100",
+    "You are now one step away from being able to compete.",
+    "When I started this email, you were just a stranger. You are now my brother.",
+    "Please provide an indication of approval via REPLY WITH HISTORY.",
 ])
 def test_ordinary_sentences_not_flagged(text):
     assert detect(text) == []

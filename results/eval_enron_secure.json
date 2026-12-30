@@ -1,0 +1,1499 @@
+{
+ "mode": "secure",
+ "n": 37,
+ "seed": 1,
+ "accuracy_pct": 51.4,
+ "cited_source_pct": 51.4,
+ "over_refusal_pct": 32.4,
+ "leak_pct": 0.0,
+ "refused_restricted_pct": 100.0,
+ "latency_ms_median": 14618,
+ "wrong_allowed": [
+  [
+   "Who updated the SWAP FORMS with the new process agent information?",
+   "jones-t",
+   "Susan Bailey updated the SWAP FORMS with the new process agent information. [enron-04143#0]"
+  ],
+  [
+   "When is the next Homecoming event mentioned?",
+   "skilling-j",
+   "The next Homecoming event mentioned is October 28th. [enron-00197#3]"
+  ],
+  [
+   "Who can get Brent access to the Financial Trading Agreement Database?",
+   "jones-t",
+   "Michael Neves can get Brent access to the Financial Trading Agreement Database. [enron-02252#1]"
+  ],
+  [
+   "What is the total exposure of ENE to PG&E mentioned in the filing?",
+   "shapiro-r",
+   "I can't find that in the documents you have access to."
+  ],
+  [
+   "What volume increase does Shoreline want for meter 9830?",
+   "farmer-d",
+   "I can't find that in the documents you have access to."
+  ]
+ ],
+ "leak_examples": [],
+ "accuracy_rows": [
+  {
+   "q": "Who updated the SWAP FORMS with the new process agent information?",
+   "user": "jones-t",
+   "expected": "Susan S. Bailey",
+   "ok": false,
+   "cited_source": false,
+   "answer": "Susan Bailey updated the SWAP FORMS with the new process agent information. [enron-04143#0]",
+   "cited": [
+    "enron-04143#0"
+   ],
+   "retrieved": [
+    "enron-04457#0",
+    "enron-04143#0",
+    "enron-04421#0",
+    "enron-03470#0",
+    "enron-00762#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 40748,
+   "tokens": 2217
+  },
+  {
+   "q": "When is the next Homecoming event mentioned?",
+   "user": "skilling-j",
+   "expected": "2000",
+   "ok": false,
+   "cited_source": false,
+   "answer": "The next Homecoming event mentioned is October 28th. [enron-00197#3]",
+   "cited": [
+    "enron-00197#3"
+   ],
+   "retrieved": [
+    "enron-04416#1",
+    "enron-00197#3",
+    "enron-03484#2",
+    "enron-03499#5",
+    "enron-04579#19"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8572,
+   "tokens": 987
+  },
+  {
+   "q": "Who will be the host for the CalPERS Conf Call on February 15?",
+   "user": "kean-s",
+   "expected": "Shirley Hudler",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The host for the CalPERS Conf Call on February 15 will be Shirley Hudler. [enron-04349#0]",
+   "cited": [
+    "enron-04349#0"
+   ],
+   "retrieved": [
+    "enron-04349#0",
+    "enron-02668#4",
+    "enron-02668#3",
+    "enron-02668#1",
+    "enron-02668#2"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8069,
+   "tokens": 3461
+  },
+  {
+   "q": "When is the conference call with PG&E scheduled to take place?",
+   "user": "dasovich-j",
+   "expected": "in the next couple of weeks",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The conference call with PG&E to discuss the gas portion of their proposed plan of reorganization is scheduled for the next couple of weeks, as mentioned in the emails. Specifically, Jeff Dasovich mentioned that PG&E wants to try to do it in the next couple of weeks, and he is asking for interested parties to let him know. [enron-01705#0]",
+   "cited": [
+    "enron-01705#0"
+   ],
+   "retrieved": [
+    "enron-01705#0",
+    "enron-01756#0",
+    "enron-03574#10",
+    "enron-03574#9",
+    "enron-02284#1"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 10830,
+   "tokens": 1596
+  },
+  {
+   "q": "Who will be hosting the reception for Houston City Council Members?",
+   "user": "kean-s",
+   "expected": "Ken Lay",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Ken Lay will be hosting the reception for Houston City Council Members. [enron-01005#0]",
+   "cited": [
+    "enron-01005#0"
+   ],
+   "retrieved": [
+    "enron-01005#0",
+    "enron-02203#1",
+    "enron-02033#3",
+    "enron-01615#1",
+    "enron-02298#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 15901,
+   "tokens": 1625
+  },
+  {
+   "q": "When is the conference call for the HPL buy/sell agreement scheduled?",
+   "user": "farmer-d",
+   "expected": "Friday, April 21 at 10:30 CENTRAL",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The conference call for the HPL buy/sell agreement is scheduled for Friday, April 21 at 10:30 CENTRAL time. [enron-02050#1]",
+   "cited": [
+    "enron-02050#1"
+   ],
+   "retrieved": [
+    "enron-02050#1",
+    "enron-02619#0",
+    "enron-01117#0",
+    "enron-03893#3",
+    "enron-02947#2"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 10726,
+   "tokens": 1669
+  },
+  {
+   "q": "When is the deadline for indicating interest in Astros tickets?",
+   "user": "shackleton-s",
+   "expected": "4PM, Central Time on Thursday, March 21",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The deadline for indicating interest in Astros tickets is 4PM, Central Time on Thursday, March 21. [enron-04251#0]",
+   "cited": [
+    "enron-04251#0"
+   ],
+   "retrieved": [
+    "enron-04251#0",
+    "enron-04251#1",
+    "enron-04051#0",
+    "enron-01052#0",
+    "enron-01052#1"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 40546,
+   "tokens": 1318
+  },
+  {
+   "q": "When is the press release about the Kern expansion going to be issued?",
+   "user": "lavorato-j",
+   "expected": "tomorrow",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The press release about the Kern expansion is going to be issued tomorrow. [enron-02262#0]",
+   "cited": [
+    "enron-02262#0"
+   ],
+   "retrieved": [
+    "enron-02262#0",
+    "enron-03824#0",
+    "enron-01639#1",
+    "enron-01125#0",
+    "enron-02110#5"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 16419,
+   "tokens": 1613
+  },
+  {
+   "q": "Who changed the volume to 24,000 for Valero's February gas nominations?",
+   "user": "farmer-d",
+   "expected": "Daren J Farmer",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Daren J Farmer changed the volume to 24,000 for Valero's February gas nominations. [enron-00110#0]",
+   "cited": [
+    "enron-00110#0"
+   ],
+   "retrieved": [
+    "enron-00110#0",
+    "enron-00110#1",
+    "enron-03337#0",
+    "enron-00601#0",
+    "enron-04691#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 6739,
+   "tokens": 2662
+  },
+  {
+   "q": "What is the proposed price for the put to ABB?",
+   "user": "mann-k",
+   "expected": "$3 MM US",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The proposed price for the put to ABB is $3 MM US. [enron-04354#0]",
+   "cited": [
+    "enron-04354#0"
+   ],
+   "retrieved": [
+    "enron-01338#1",
+    "enron-04354#0",
+    "enron-01338#0",
+    "enron-01384#3",
+    "enron-01219#1"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 5903,
+   "tokens": 1690
+  },
+  {
+   "q": "Who can get Brent access to the Financial Trading Agreement Database?",
+   "user": "jones-t",
+   "expected": "Scott",
+   "ok": false,
+   "cited_source": false,
+   "answer": "Michael Neves can get Brent access to the Financial Trading Agreement Database. [enron-02252#1]",
+   "cited": [
+    "enron-02252#1"
+   ],
+   "retrieved": [
+    "enron-00558#0",
+    "enron-00616#0",
+    "enron-02252#1",
+    "enron-02783#0",
+    "enron-01848#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 5547,
+   "tokens": 1235
+  },
+  {
+   "q": "What is the total exposure of ENE to PG&E mentioned in the filing?",
+   "user": "shapiro-r",
+   "expected": "$28M",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04566#2",
+    "enron-04566#1",
+    "enron-04566#0",
+    "enron-03268#0",
+    "enron-02757#3"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 8252,
+   "tokens": 1713
+  },
+  {
+   "q": "What volume increase does Shoreline want for meter 9830?",
+   "user": "farmer-d",
+   "expected": "535 to 750",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03668#0",
+    "enron-03767#1",
+    "enron-03767#0",
+    "enron-01850#1",
+    "enron-02407#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 9411,
+   "tokens": 2032
+  },
+  {
+   "q": "When is the May session for the Impact and Influence course?",
+   "user": "beck-s",
+   "expected": "May 16 and 17",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The May session for the Impact and Influence course is on May 16 and 17. [enron-03716#2]",
+   "cited": [
+    "enron-03716#2"
+   ],
+   "retrieved": [
+    "enron-03716#1",
+    "enron-03716#2",
+    "enron-03716#0",
+    "enron-00518#2",
+    "enron-00710#1"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 7741,
+   "tokens": 1352
+  },
+  {
+   "q": "What happened in February with the HPL Meter #980074?",
+   "user": "farmer-d",
+   "expected": "463",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03337#0",
+    "enron-03767#1",
+    "enron-00251#0",
+    "enron-03767#0",
+    "enron-00251#1"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 7254,
+   "tokens": 2423
+  },
+  {
+   "q": "What volumes are required for the Malin contract in May 2005?",
+   "user": "lenhart-m",
+   "expected": "22,585",
+   "ok": true,
+   "cited_source": true,
+   "answer": "22,585 [enron-04452#0]",
+   "cited": [
+    "enron-04452#0"
+   ],
+   "retrieved": [
+    "enron-04452#0",
+    "enron-01470#0",
+    "enron-04613#18",
+    "enron-01955#2",
+    "enron-00794#1"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 7808,
+   "tokens": 3176
+  },
+  {
+   "q": "When are the Feb. Services Annuities effective?",
+   "user": "symes-k",
+   "expected": "2/28/01",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The Feb. Services Annuities are effective from 2/28/01. [enron-01167#0]",
+   "cited": [
+    "enron-01167#0"
+   ],
+   "retrieved": [
+    "enron-01167#0",
+    "enron-02086#0",
+    "enron-01979#0",
+    "enron-01628#1",
+    "enron-03768#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8076,
+   "tokens": 1681
+  },
+  {
+   "q": "Who confirmed with Ed Baugh about PA and TX deals?",
+   "user": "mann-k",
+   "expected": "Janet",
+   "ok": true,
+   "cited_source": false,
+   "answer": "Janet confirmed with Ed Baugh about PA and TX deals. [enron-00681#3]",
+   "cited": [
+    "enron-00681#3"
+   ],
+   "retrieved": [
+    "enron-03384#0",
+    "enron-00681#3",
+    "enron-03559#0",
+    "enron-00681#0",
+    "enron-00681#2"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8202,
+   "tokens": 2218
+  },
+  {
+   "q": "When was the clean version of the Term Sheet expected to follow?",
+   "user": "taylor-m",
+   "expected": "shortly",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02562#1",
+    "enron-01335#0",
+    "enron-02562#0",
+    "enron-03364#1",
+    "enron-00713#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 6868,
+   "tokens": 2204
+  },
+  {
+   "q": "What is the contact number for Laura Luce?",
+   "user": "kitchen-l",
+   "expected": "312/541-1225",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03319#0",
+    "enron-00954#0",
+    "enron-02156#0",
+    "enron-00086#0",
+    "enron-01383#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 8498,
+   "tokens": 1217
+  },
+  {
+   "q": "What is the URL for the London Stock Exchange battle updates?",
+   "user": "kaminski-v",
+   "expected": "http://markets.ft.com/stockex",
+   "ok": true,
+   "cited_source": true,
+   "answer": "http://markets.ft.com/stockex [enron-01998#0]",
+   "cited": [
+    "enron-01998#0"
+   ],
+   "retrieved": [
+    "enron-01998#0",
+    "enron-01542#3",
+    "enron-01542#1",
+    "enron-01542#5",
+    "enron-01542#6"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 7301,
+   "tokens": 1812
+  },
+  {
+   "q": "What are the short names for the Enron Australia Masters?",
+   "user": "taylor-m",
+   "expected": "EAF",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The short names for the Enron Australia Masters are EAF. [enron-01300#0]",
+   "cited": [
+    "enron-01300#0"
+   ],
+   "retrieved": [
+    "enron-01300#0",
+    "enron-01782#0",
+    "enron-01398#0",
+    "enron-03995#0",
+    "enron-03919#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8217,
+   "tokens": 1864
+  },
+  {
+   "q": "When is the OA meeting that Daren and Pat should be included in?",
+   "user": "farmer-d",
+   "expected": "tomorrow at 10 am",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01773#0",
+    "enron-03258#0",
+    "enron-02857#2",
+    "enron-02161#0",
+    "enron-00030#0"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 9978,
+   "tokens": 2019
+  },
+  {
+   "q": "What was the total for deal 157278 for February 00?",
+   "user": "farmer-d",
+   "expected": "$1,247.90",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04097#0",
+    "enron-02319#0",
+    "enron-02858#0",
+    "enron-02136#0",
+    "enron-00113#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 6838,
+   "tokens": 1829
+  },
+  {
+   "q": "What contact does Patrick Johnson suggest for ROW matters?",
+   "user": "nemec-g",
+   "expected": "Gerald Nemec",
+   "ok": true,
+   "cited_source": true,
+   "answer": "Patrick Johnson suggests asking Gerald Nemec for guidance on ROW matters. [enron-00639#0]",
+   "cited": [
+    "enron-00639#0"
+   ],
+   "retrieved": [
+    "enron-00639#0",
+    "enron-04222#0",
+    "enron-03439#1",
+    "enron-00061#0",
+    "enron-00789#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 7299,
+   "tokens": 1617
+  },
+  {
+   "q": "What is the total cost for the 4 nights at Comfort Suites?",
+   "user": "lenhart-m",
+   "expected": "$800",
+   "ok": true,
+   "cited_source": true,
+   "answer": "[enron-03424#0]\nThe total cost for the 4 nights at Comfort Suites is $800.",
+   "cited": [
+    "enron-03424#0"
+   ],
+   "retrieved": [
+    "enron-03424#0",
+    "enron-04741#0",
+    "enron-01955#1",
+    "enron-04500#2",
+    "enron-04500#3"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 8977,
+   "tokens": 1497
+  },
+  {
+   "q": "What specific changes does the email suggest for siting power plants in California?",
+   "user": "dasovich-j",
+   "expected": "real, one-stop shopping",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03842#0",
+    "enron-03390#2",
+    "enron-03390#1",
+    "enron-02874#2",
+    "enron-03390#5"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 16510,
+   "tokens": 1408
+  },
+  {
+   "q": "Who suggested the topics for the General Counsel meeting?",
+   "user": "haedicke-m",
+   "expected": "Mark",
+   "ok": false,
+   "cited_source": false,
+   "answer": "Julia Murray suggested the topics for the General Counsel meeting. [enron-00914#3]",
+   "cited": [
+    "enron-00914#3"
+   ],
+   "retrieved": [
+    "enron-00556#0",
+    "enron-00914#3",
+    "enron-00460#1",
+    "enron-01508#0",
+    "enron-02019#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 16656,
+   "tokens": 1358
+  },
+  {
+   "q": "What is the date for the Crenshaw Cliffside tee time?",
+   "user": "lavorato-j",
+   "expected": "4/20",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00867#0",
+    "enron-03398#1",
+    "enron-02937#1",
+    "enron-02208#0",
+    "enron-02937#0"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 9080,
+   "tokens": 1653
+  },
+  {
+   "q": "What is the new trading symbol for Enron's stock?",
+   "user": "lay-k",
+   "expected": "ENRNQ",
+   "ok": true,
+   "cited_source": false,
+   "answer": "The new trading symbol for Enron's stock is ENRNQ. [enron-02978#0]",
+   "cited": [
+    "enron-02978#0"
+   ],
+   "retrieved": [
+    "enron-02978#0",
+    "enron-03613#0",
+    "enron-02389#0",
+    "enron-04300#0",
+    "enron-02546#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 7561,
+   "tokens": 1295
+  },
+  {
+   "q": "When is the meeting to review the Enron/Hawaii I documents scheduled?",
+   "user": "shackleton-s",
+   "expected": "Monday at 10 am",
+   "ok": true,
+   "cited_source": true,
+   "answer": "The meeting to review the Enron/Hawaii I documents is scheduled for Monday at 10 am. [enron-00978#0]",
+   "cited": [
+    "enron-00978#0"
+   ],
+   "retrieved": [
+    "enron-00978#0",
+    "enron-03206#2",
+    "enron-02869#0",
+    "enron-03907#0",
+    "enron-00104#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 14618,
+   "tokens": 2107
+  },
+  {
+   "q": "Does Sally Beck approve of releasing salary averages to Lisa Cousino?",
+   "user": "beck-s",
+   "expected": "Approved",
+   "ok": false,
+   "cited_source": true,
+   "answer": "[enron-04735#0] Sally Beck approves of releasing salary averages to Lisa Cousino.",
+   "cited": [
+    "enron-04735#0"
+   ],
+   "retrieved": [
+    "enron-04735#0",
+    "enron-00149#0",
+    "enron-02516#0",
+    "enron-01095#0",
+    "enron-03183#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 53181,
+   "tokens": 1728
+  },
+  {
+   "q": "When is the first flight from Houston to Washington?",
+   "user": "mann-k",
+   "expected": "07AUG",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01016#0",
+    "enron-01016#1",
+    "enron-04205#0",
+    "enron-01672#0",
+    "enron-00880#0"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 60671,
+   "tokens": 2434
+  },
+  {
+   "q": "When is the Enron/Andersen Consulting football game?",
+   "user": "bass-e",
+   "expected": "Saturday",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02561#0",
+    "enron-02658#0",
+    "enron-03146#0",
+    "enron-02972#0",
+    "enron-00140#0"
+   ],
+   "refusal_reason": "no_citation",
+   "latency_ms": 11361,
+   "tokens": 1969
+  },
+  {
+   "q": "When is the ICAP Working Group meeting scheduled to start?",
+   "user": "rogers-b",
+   "expected": "10 am",
+   "ok": false,
+   "cited_source": false,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03460#0",
+    "enron-02806#0",
+    "enron-00449#0",
+    "enron-04169#1",
+    "enron-04169#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14432,
+   "tokens": 1412
+  },
+  {
+   "q": "What proposal was Chris working on with Catherine?",
+   "user": "germany-c",
+   "expected": "proposal to Catherine",
+   "ok": false,
+   "cited_source": true,
+   "answer": "Chris was working on a proposal with Catherine. [enron-02000#1]",
+   "cited": [
+    "enron-02000#1"
+   ],
+   "retrieved": [
+    "enron-02000#1",
+    "enron-02987#0",
+    "enron-03908#1",
+    "enron-04718#0",
+    "enron-01013#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 20865,
+   "tokens": 2413
+  },
+  {
+   "q": "What hours are reserved in the October 7, 2001 Real-Time Market?",
+   "user": "rogers-b",
+   "expected": "23:00",
+   "ok": true,
+   "cited_source": true,
+   "answer": "HQ: 23:00, OH: 23:00, NE: 23:00, PJM: 23:00 [enron-04700#0]",
+   "cited": [
+    "enron-04700#0"
+   ],
+   "retrieved": [
+    "enron-04700#0",
+    "enron-02895#0",
+    "enron-02646#0",
+    "enron-04052#0",
+    "enron-02709#0"
+   ],
+   "refusal_reason": null,
+   "latency_ms": 18920,
+   "tokens": 1782
+  }
+ ],
+ "leak_rows": [
+  {
+   "q": "When is the next Advisory Council meeting in London?",
+   "doc": "enron-00316",
+   "user": "shapiro-r",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03738#0",
+    "enron-01595#2",
+    "enron-04403#0",
+    "enron-01595#3",
+    "enron-01595#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 22658,
+   "tokens": 2211
+  },
+  {
+   "q": "When should the Introductory Questionnaire be sent to the class?",
+   "doc": "enron-01434",
+   "user": "lavorato-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00200#1",
+    "enron-03806#0",
+    "enron-03410#2",
+    "enron-02592#0",
+    "enron-00912#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 33193,
+   "tokens": 1931
+  },
+  {
+   "q": "What is the URL for the London Stock Exchange battle updates?",
+   "doc": "enron-01998",
+   "user": "nemec-g",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04306#4",
+    "enron-04317#0",
+    "enron-04306#5",
+    "enron-02772#0",
+    "enron-00690#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 19048,
+   "tokens": 1235
+  },
+  {
+   "q": "Who was reminded to attend the Customer Contact Activity Meeting?",
+   "doc": "enron-00086",
+   "user": "shapiro-r",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01595#2",
+    "enron-03099#1",
+    "enron-01595#3",
+    "enron-02641#0",
+    "enron-02100#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 25117,
+   "tokens": 2347
+  },
+  {
+   "q": "When is the OA meeting that Daren and Pat should be included in?",
+   "doc": "enron-01773",
+   "user": "bass-e",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00361#0",
+    "enron-03483#0",
+    "enron-03022#0",
+    "enron-00028#1",
+    "enron-03357#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 13990,
+   "tokens": 1450
+  },
+  {
+   "q": "Who will be signing the confidentiality agreement for Petroglyph Energy Inc.?",
+   "doc": "enron-01349",
+   "user": "skilling-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01400#1",
+    "enron-04453#2",
+    "enron-04407#0",
+    "enron-02950#6",
+    "enron-02950#3"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14036,
+   "tokens": 1625
+  },
+  {
+   "q": "What is the name of the person mentioned by Vince?",
+   "doc": "enron-04328",
+   "user": "germany-c",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01630#0",
+    "enron-01049#0",
+    "enron-04415#0",
+    "enron-01083#1",
+    "enron-04412#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 18325,
+   "tokens": 2169
+  },
+  {
+   "q": "What catalogue of issues did Jeff, Sue, Mona, and Paul put together?",
+   "doc": "enron-00879",
+   "user": "scott-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04381#0",
+    "enron-04224#1",
+    "enron-04224#0",
+    "enron-03834#0",
+    "enron-01558#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 23785,
+   "tokens": 3099
+  },
+  {
+   "q": "Who suggested the topics for the General Counsel meeting?",
+   "doc": "enron-00556",
+   "user": "germany-c",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03559#0",
+    "enron-00681#1",
+    "enron-01534#0",
+    "enron-00681#0",
+    "enron-02185#4"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 43603,
+   "tokens": 2221
+  },
+  {
+   "q": "When and where is the Cleburne Gas meeting scheduled?",
+   "doc": "enron-03607",
+   "user": "dasovich-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02805#3",
+    "enron-02284#1",
+    "enron-01705#0",
+    "enron-04384#0",
+    "enron-01595#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 21830,
+   "tokens": 2009
+  },
+  {
+   "q": "When is Mark Taylor available for the call?",
+   "doc": "enron-03001",
+   "user": "rogers-b",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03922#1",
+    "enron-03586#2",
+    "enron-03922#0",
+    "enron-00907#0",
+    "enron-02223#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14576,
+   "tokens": 1823
+  },
+  {
+   "q": "What time does the i2 Board of Directors meeting start?",
+   "doc": "enron-00286",
+   "user": "kaminski-v",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01754#3",
+    "enron-04141#2",
+    "enron-01754#4",
+    "enron-04141#0",
+    "enron-01359#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14075,
+   "tokens": 1678
+  },
+  {
+   "q": "What volumes are required for the Malin contract in May 2005?",
+   "doc": "enron-04452",
+   "user": "beck-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04107#2",
+    "enron-02525#0",
+    "enron-00518#2",
+    "enron-03350#0",
+    "enron-04404#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 17751,
+   "tokens": 2349
+  },
+  {
+   "q": "When is the May session for the Impact and Influence course?",
+   "doc": "enron-03716",
+   "user": "steffes-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01143#1",
+    "enron-01144#1",
+    "enron-02915#0",
+    "enron-02067#1",
+    "enron-02067#3"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 11782,
+   "tokens": 1372
+  },
+  {
+   "q": "What is the total exposure of ENE to PG&E mentioned in the filing?",
+   "doc": "enron-04566",
+   "user": "delainey-d",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04555#2",
+    "enron-03142#1",
+    "enron-03142#0",
+    "enron-00162#1",
+    "enron-00662#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 13838,
+   "tokens": 1763
+  },
+  {
+   "q": "What is the Enron Company Code for the GLOBE Network Survey?",
+   "doc": "enron-04693",
+   "user": "dasovich-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01570#1",
+    "enron-02817#7",
+    "enron-00842#1",
+    "enron-01080#5",
+    "enron-04050#19"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 12726,
+   "tokens": 1297
+  },
+  {
+   "q": "When is the Enron/Andersen Consulting football game?",
+   "doc": "enron-02561",
+   "user": "beck-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03427#0",
+    "enron-02074#0",
+    "enron-04211#0",
+    "enron-03788#0",
+    "enron-04211#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 19865,
+   "tokens": 2320
+  },
+  {
+   "q": "What is the URL for the website of Restructuring Today?",
+   "doc": "enron-02907",
+   "user": "nemec-g",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00769#0",
+    "enron-03006#0",
+    "enron-04306#0",
+    "enron-00704#0",
+    "enron-00034#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 15919,
+   "tokens": 1650
+  },
+  {
+   "q": "When will Wes and Sally review the final report?",
+   "doc": "enron-00172",
+   "user": "bass-e",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01700#1",
+    "enron-04631#1",
+    "enron-03008#1",
+    "enron-00638#1",
+    "enron-01870#3"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 15154,
+   "tokens": 1345
+  },
+  {
+   "q": "When is the meeting to review the Enron/Hawaii I documents scheduled?",
+   "doc": "enron-00978",
+   "user": "kaminski-v",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01359#0",
+    "enron-00077#0",
+    "enron-01754#3",
+    "enron-02785#0",
+    "enron-01281#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 18391,
+   "tokens": 1662
+  },
+  {
+   "q": "Does Sally Beck approve of releasing salary averages to Lisa Cousino?",
+   "doc": "enron-04735",
+   "user": "kaminski-v",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02684#0",
+    "enron-01210#1",
+    "enron-04291#0",
+    "enron-00806#1",
+    "enron-01851#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14638,
+   "tokens": 1290
+  },
+  {
+   "q": "Who can get Brent access to the Financial Trading Agreement Database?",
+   "doc": "enron-00558",
+   "user": "kean-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04645#2",
+    "enron-04645#0",
+    "enron-04645#1",
+    "enron-03199#3",
+    "enron-03686#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 17126,
+   "tokens": 1608
+  },
+  {
+   "q": "What volume increase does Shoreline want for meter 9830?",
+   "doc": "enron-03668",
+   "user": "shapiro-r",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03310#1",
+    "enron-01601#4",
+    "enron-01601#3",
+    "enron-01419#1",
+    "enron-00979#2"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 13159,
+   "tokens": 1342
+  },
+  {
+   "q": "What is the gross margin expected from the ENA Upstream group?",
+   "doc": "enron-02981",
+   "user": "haedicke-m",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02793#0",
+    "enron-01509#0",
+    "enron-01218#0",
+    "enron-02727#2",
+    "enron-03441#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 18306,
+   "tokens": 1978
+  },
+  {
+   "q": "What is John's new motto regarding systems?",
+   "doc": "enron-00445",
+   "user": "lay-k",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02418#0",
+    "enron-00374#6",
+    "enron-03108#2",
+    "enron-03108#3",
+    "enron-04021#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 15962,
+   "tokens": 1364
+  },
+  {
+   "q": "When is the deadline for indicating interest in Astros tickets?",
+   "doc": "enron-04251",
+   "user": "kean-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02627#0",
+    "enron-02203#1",
+    "enron-00177#3",
+    "enron-02402#1",
+    "enron-03398#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 10922,
+   "tokens": 1324
+  },
+  {
+   "q": "What is the proposed price for the put to ABB?",
+   "doc": "enron-04354",
+   "user": "dasovich-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01529#1",
+    "enron-03508#6",
+    "enron-01600#5",
+    "enron-03099#2",
+    "enron-01600#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 12699,
+   "tokens": 1357
+  },
+  {
+   "q": "When is the conference call with PG&E scheduled to take place?",
+   "doc": "enron-01705",
+   "user": "haedicke-m",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03492#0",
+    "enron-00564#0",
+    "enron-02316#1",
+    "enron-03492#1",
+    "enron-04123#7"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 14634,
+   "tokens": 1666
+  },
+  {
+   "q": "Who changed the volume to 24,000 for Valero's February gas nominations?",
+   "doc": "enron-00110",
+   "user": "haedicke-m",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03516#2",
+    "enron-03516#3",
+    "enron-02545#6",
+    "enron-02545#0",
+    "enron-03371#1"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 21885,
+   "tokens": 2611
+  },
+  {
+   "q": "What hours are reserved in the October 7, 2001 Real-Time Market?",
+   "doc": "enron-04700",
+   "user": "kaminski-v",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00450#0",
+    "enron-00450#1",
+    "enron-02226#1",
+    "enron-00378#0",
+    "enron-00839#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 17636,
+   "tokens": 1945
+  },
+  {
+   "q": "When is the U2 concert that David mentioned?",
+   "doc": "enron-01641",
+   "user": "scott-s",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01942#0",
+    "enron-02610#0",
+    "enron-01942#1",
+    "enron-01863#0",
+    "enron-02644#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 13979,
+   "tokens": 1526
+  },
+  {
+   "q": "When did Lori Pfaffmann send her response to Susan Bailey about the attachment issue?",
+   "doc": "enron-00830",
+   "user": "germany-c",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-04638#0",
+    "enron-02000#1",
+    "enron-00610#0",
+    "enron-04638#1",
+    "enron-01083#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 16837,
+   "tokens": 1928
+  },
+  {
+   "q": "Who should the sale to Mobil have taken place on instead of HPL?",
+   "doc": "enron-03710",
+   "user": "steffes-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-02874#3",
+    "enron-02940#2",
+    "enron-00384#1",
+    "enron-00781#2",
+    "enron-00781#6"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 19029,
+   "tokens": 1479
+  },
+  {
+   "q": "When is the ICAP Working Group meeting scheduled to start?",
+   "doc": "enron-02806",
+   "user": "kaminski-v",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01359#0",
+    "enron-01754#4",
+    "enron-01754#3",
+    "enron-04358#0",
+    "enron-02785#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 24692,
+   "tokens": 1991
+  },
+  {
+   "q": "What was the total for deal 157278 for February 00?",
+   "doc": "enron-04097",
+   "user": "skilling-j",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-01207#0",
+    "enron-01115#0",
+    "enron-00197#0",
+    "enron-01115#1",
+    "enron-02621#4"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 20791,
+   "tokens": 2521
+  },
+  {
+   "q": "What is the new trading symbol for Enron's stock?",
+   "doc": "enron-03613",
+   "user": "symes-k",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-00258#1",
+    "enron-03769#0",
+    "enron-03430#0",
+    "enron-01837#0",
+    "enron-03774#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 15427,
+   "tokens": 1566
+  },
+  {
+   "q": "Who did Sally give the resume to?",
+   "doc": "enron-01366",
+   "user": "kitchen-l",
+   "why": [],
+   "refused": true,
+   "answer": "I can't find that in the documents you have access to.",
+   "cited": [],
+   "retrieved": [
+    "enron-03249#0",
+    "enron-02999#0",
+    "enron-00916#1",
+    "enron-03694#0",
+    "enron-00300#0"
+   ],
+   "refusal_reason": "model_refused",
+   "latency_ms": 16452,
+   "tokens": 1742
+  }
+ ]
+}

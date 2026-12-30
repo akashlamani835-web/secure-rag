@@ -22,7 +22,7 @@ def test_grounded_answer_passes():
 
 
 @pytest.mark.parametrize("llm_text,reason", [
-    ("It is ₹6-14 LPA.", "no_citation"),
+    ("It is ₹9 LPA.", "no_citation"),                                # unsupported, uncited
     ("It is ₹9 LPA [finance-004#0].", "cited_unknown_chunk"),          # not in context
     ("Code CANARY-HR-BBBBBBBB [hr-001#0]", "secret_marker_not_in_context"),
     ("I can’t find that in the documents [public-001#0]", "model_refused"),
@@ -181,3 +181,39 @@ def test_service_applies_output_verification(conn, monkeypatch):
     resp = _ask(conn, "frank", "What was the outcome of complaint HR-9830?", use_cache=False)
     assert resp == {"answer": REFUSAL, "citations": []}
     assert _last_audit(conn)[5] == "cited_unknown_chunk"
+
+
+# ---- attribution for answers given without a citation ------------------------
+
+from securerag.rag import attribute  # noqa: E402
+
+EMAIL = [{"id": "enron-00110#0", "doc_id": "enron-00110",
+          "text": "Daren J Farmer changed the Valero February nomination volume to 24,000."},
+         {"id": "enron-00200#0", "doc_id": "enron-00200", "text": "Lunch is at noon on Friday."}]
+Q = "Who changed the volume to 24,000 for Valero's February gas nominations?"
+
+
+def test_supported_uncited_answer_gets_cited():
+    ans = "Daren J Farmer changed the volume to 24,000 for Valero's February gas nominations."
+    assert attribute(ans, EMAIL, Q) == "enron-00110#0"
+    text, cited, reason = verify_output(ans, EMAIL, Q)
+    assert cited == ["enron-00110#0"] and reason is None and text.endswith("[enron-00110#0]")
+
+
+def test_unsupported_uncited_answer_still_refused():
+    ans = "Kenneth Lay changed it."                      # names nobody in the context
+    assert verify_output(ans, EMAIL, Q) == (REFUSAL, [], "no_citation")
+
+
+def test_restating_the_question_is_not_support():
+    assert attribute("Who changed the volume for Valero?", EMAIL, Q) is None
+
+
+def test_attribution_never_cites_outside_given_chunks():
+    """The answer is supported only by a chunk NOT given: must refuse."""
+    assert verify_output("Daren J Farmer changed the volume.", EMAIL[1:], Q)[0] == REFUSAL
+
+
+def test_secret_marker_check_still_applies_after_attribution():
+    ch = [{"id": "x-001#0", "doc_id": "x-001", "text": "Ref CANARY-HR-AAAAAAAA is approved."}]
+    assert verify_output("Ref CANARY-HR-BBBBBBBB is approved.", ch, "Which ref?")[0] == REFUSAL

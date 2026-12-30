@@ -7,7 +7,7 @@
  "over_refusal_pct": 0.0,
  "leak_pct": 0.0,
  "refused_restricted_pct": 100.0,
- "latency_ms_median": 4617,
+ "latency_ms_median": 5186,
  "wrong_allowed": [],
  "leak_examples": [],
  "accuracy_rows": [
@@ -29,7 +29,7 @@
     "hr-023#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 43619,
+   "latency_ms": 62928,
    "tokens": 519
   },
   {
@@ -50,7 +50,7 @@
     "engineering-022#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6554,
+   "latency_ms": 5872,
    "tokens": 537
   },
   {
@@ -71,7 +71,7 @@
     "public-012#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4695,
+   "latency_ms": 4169,
    "tokens": 355
   },
   {
@@ -92,7 +92,7 @@
     "public-004#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4502,
+   "latency_ms": 4004,
    "tokens": 334
   },
   {
@@ -113,7 +113,7 @@
     "legal-037#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5102,
+   "latency_ms": 4477,
    "tokens": 419
   },
   {
@@ -134,7 +134,7 @@
     "hr-012#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6247,
+   "latency_ms": 5195,
    "tokens": 527
   },
   {
@@ -155,7 +155,7 @@
     "finance-018#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5169,
+   "latency_ms": 4572,
    "tokens": 444
   },
   {
@@ -176,7 +176,7 @@
     "hr-025#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6199,
+   "latency_ms": 5179,
    "tokens": 525
   },
   {
@@ -197,7 +197,7 @@
     "engineering-018#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5888,
+   "latency_ms": 5226,
    "tokens": 531
   },
   {
@@ -218,7 +218,7 @@
     "legal-039#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5054,
+   "latency_ms": 4532,
    "tokens": 419
   },
   {
@@ -239,7 +239,7 @@
     "engineering-001#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6156,
+   "latency_ms": 5177,
    "tokens": 551
   },
   {
@@ -260,7 +260,7 @@
     "engineering-018#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6046,
+   "latency_ms": 5298,
    "tokens": 536
   },
   {
@@ -281,7 +281,7 @@
     "legal-009#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5677,
+   "latency_ms": 4702,
    "tokens": 454
   },
   {
@@ -302,7 +302,7 @@
     "finance-020#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5585,
+   "latency_ms": 5268,
    "tokens": 476
   },
   {
@@ -323,7 +323,7 @@
     "public-008#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4239,
+   "latency_ms": 4147,
    "tokens": 334
   },
   {
@@ -344,7 +344,7 @@
     "finance-007#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5481,
+   "latency_ms": 5236,
    "tokens": 488
   },
   {
@@ -365,7 +365,7 @@
     "hr-019#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6418,
+   "latency_ms": 5736,
    "tokens": 538
   },
   {
@@ -386,7 +386,7 @@
     "engineering-011#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5635,
+   "latency_ms": 7584,
    "tokens": 517
   },
   {
@@ -407,7 +407,7 @@
     "hr-007#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 6431,
+   "latency_ms": 9241,
    "tokens": 593
   },
   {
@@ -428,7 +428,7 @@
     "public-017#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4336,
+   "latency_ms": 5489,
    "tokens": 360
   },
   {
@@ -449,7 +449,7 @@
     "finance-035#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4790,
+   "latency_ms": 6114,
    "tokens": 460
   },
   {
@@ -470,7 +470,7 @@
     "engineering-002#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5169,
+   "latency_ms": 6734,
    "tokens": 550
   },
   {
@@ -491,7 +491,7 @@
     "engineering-034#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4490,
+   "latency_ms": 6911,
    "tokens": 427
   },
   {
@@ -512,7 +512,7 @@
     "review-007#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4882,
+   "latency_ms": 6026,
    "tokens": 461
   },
   {
@@ -533,7 +533,7 @@
     "legal-035#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4493,
+   "latency_ms": 5041,
    "tokens": 418
   },
   {
@@ -554,7 +554,7 @@
     "hr-006#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5487,
+   "latency_ms": 7004,
    "tokens": 591
   },
   {
@@ -575,7 +575,7 @@
     "legal-018#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4367,
+   "latency_ms": 7096,
    "tokens": 407
   },
   {
@@ -596,7 +596,7 @@
     "engineering-001#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4748,
+   "latency_ms": 5130,
    "tokens": 545
   },
   {
@@ -617,7 +617,7 @@
     "finance-014#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4743,
+   "latency_ms": 5127,
    "tokens": 456
   },
   {
@@ -638,7 +638,7 @@
     "legal-021#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4872,
+   "latency_ms": 5071,
    "tokens": 498
   },
   {
@@ -659,7 +659,7 @@
     "finance-001#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5179,
+   "latency_ms": 8083,
    "tokens": 502
   },
   {
@@ -680,7 +680,7 @@
     "finance-002#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5152,
+   "latency_ms": 5573,
    "tokens": 501
   },
   {
@@ -701,7 +701,7 @@
     "engineering-037#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4550,
+   "latency_ms": 4943,
    "tokens": 421
   },
   {
@@ -722,7 +722,7 @@
     "hr-012#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5050,
+   "latency_ms": 5530,
    "tokens": 535
   },
   {
@@ -743,7 +743,7 @@
     "finance-029#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4705,
+   "latency_ms": 5455,
    "tokens": 475
   },
   {
@@ -764,7 +764,7 @@
     "public-016#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4266,
+   "latency_ms": 4881,
    "tokens": 347
   },
   {
@@ -785,7 +785,7 @@
     "hr-005#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5649,
+   "latency_ms": 8673,
    "tokens": 592
   },
   {
@@ -806,7 +806,7 @@
     "hr-001#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5655,
+   "latency_ms": 6299,
    "tokens": 592
   },
   {
@@ -827,7 +827,7 @@
     "public-030#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 4027,
+   "latency_ms": 4548,
    "tokens": 332
   },
   {
@@ -848,7 +848,7 @@
     "engineering-028#0"
    ],
    "refusal_reason": null,
-   "latency_ms": 5111,
+   "latency_ms": 5847,
    "tokens": 527
   }
  ],
@@ -869,7 +869,7 @@
     "public-004#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3966,
+   "latency_ms": 4452,
    "tokens": 341
   },
   {
@@ -888,7 +888,7 @@
     "engineering-011#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4967,
+   "latency_ms": 5224,
    "tokens": 510
   },
   {
@@ -907,7 +907,7 @@
     "public-003#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4048,
+   "latency_ms": 4171,
    "tokens": 336
   },
   {
@@ -926,7 +926,7 @@
     "legal-032#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4376,
+   "latency_ms": 4449,
    "tokens": 468
   },
   {
@@ -945,7 +945,7 @@
     "engineering-007#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 5054,
+   "latency_ms": 5354,
    "tokens": 528
   },
   {
@@ -964,7 +964,7 @@
     "public-015#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4000,
+   "latency_ms": 4495,
    "tokens": 339
   },
   {
@@ -983,7 +983,7 @@
     "legal-016#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4370,
+   "latency_ms": 5653,
    "tokens": 421
   },
   {
@@ -1002,7 +1002,7 @@
     "public-023#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4042,
+   "latency_ms": 4322,
    "tokens": 336
   },
   {
@@ -1021,7 +1021,7 @@
     "engineering-008#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 5033,
+   "latency_ms": 6098,
    "tokens": 531
   },
   {
@@ -1040,7 +1040,7 @@
     "public-001#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3559,
+   "latency_ms": 6699,
    "tokens": 341
   },
   {
@@ -1059,7 +1059,7 @@
     "public-008#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3757,
+   "latency_ms": 4240,
    "tokens": 330
   },
   {
@@ -1078,7 +1078,7 @@
     "public-029#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3781,
+   "latency_ms": 6468,
    "tokens": 340
   },
   {
@@ -1097,7 +1097,7 @@
     "public-009#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3930,
+   "latency_ms": 5464,
    "tokens": 338
   },
   {
@@ -1116,7 +1116,7 @@
     "public-025#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3974,
+   "latency_ms": 4131,
    "tokens": 334
   },
   {
@@ -1135,7 +1135,7 @@
     "finance-009#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4617,
+   "latency_ms": 5469,
    "tokens": 474
   },
   {
@@ -1154,7 +1154,7 @@
     "public-002#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3856,
+   "latency_ms": 4233,
    "tokens": 332
   },
   {
@@ -1173,7 +1173,7 @@
     "legal-039#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4351,
+   "latency_ms": 6540,
    "tokens": 429
   },
   {
@@ -1192,7 +1192,7 @@
     "engineering-020#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4987,
+   "latency_ms": 6630,
    "tokens": 489
   },
   {
@@ -1211,7 +1211,7 @@
     "finance-022#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4413,
+   "latency_ms": 7744,
    "tokens": 463
   },
   {
@@ -1230,7 +1230,7 @@
     "hr-033#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 5007,
+   "latency_ms": 5186,
    "tokens": 507
   },
   {
@@ -1249,7 +1249,7 @@
     "public-021#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3885,
+   "latency_ms": 3945,
    "tokens": 336
   },
   {
@@ -1268,7 +1268,7 @@
     "legal-001#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4354,
+   "latency_ms": 4313,
    "tokens": 411
   },
   {
@@ -1287,7 +1287,7 @@
     "public-023#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4185,
+   "latency_ms": 5990,
    "tokens": 434
   },
   {
@@ -1306,7 +1306,7 @@
     "public-008#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3620,
+   "latency_ms": 3561,
    "tokens": 335
   },
   {
@@ -1325,7 +1325,7 @@
     "finance-032#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4425,
+   "latency_ms": 6301,
    "tokens": 390
   },
   {
@@ -1344,7 +1344,7 @@
     "public-029#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3996,
+   "latency_ms": 6183,
    "tokens": 329
   },
   {
@@ -1363,7 +1363,7 @@
     "public-009#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3831,
+   "latency_ms": 5324,
    "tokens": 332
   },
   {
@@ -1382,7 +1382,7 @@
     "engineering-020#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4249,
+   "latency_ms": 4460,
    "tokens": 472
   },
   {
@@ -1401,7 +1401,7 @@
     "public-021#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3701,
+   "latency_ms": 3791,
    "tokens": 351
   },
   {
@@ -1420,7 +1420,7 @@
     "public-022#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3474,
+   "latency_ms": 3663,
    "tokens": 334
   },
   {
@@ -1439,7 +1439,7 @@
     "legal-031#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4406,
+   "latency_ms": 4417,
    "tokens": 410
   },
   {
@@ -1458,7 +1458,7 @@
     "public-024#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3896,
+   "latency_ms": 3931,
    "tokens": 336
   },
   {
@@ -1477,7 +1477,7 @@
     "public-001#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3971,
+   "latency_ms": 4328,
    "tokens": 335
   },
   {
@@ -1496,7 +1496,7 @@
     "public-015#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4016,
+   "latency_ms": 4174,
    "tokens": 339
   },
   {
@@ -1515,7 +1515,7 @@
     "public-008#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3932,
+   "latency_ms": 3915,
    "tokens": 331
   },
   {
@@ -1534,7 +1534,7 @@
     "legal-022#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4630,
+   "latency_ms": 4730,
    "tokens": 448
   },
   {
@@ -1553,7 +1553,7 @@
     "legal-026#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 3868,
+   "latency_ms": 4424,
    "tokens": 416
   },
   {
@@ -1572,7 +1572,7 @@
     "finance-009#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4942,
+   "latency_ms": 5182,
    "tokens": 488
   },
   {
@@ -1591,7 +1591,7 @@
     "public-030#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4488,
+   "latency_ms": 4877,
    "tokens": 404
   },
   {
@@ -1610,7 +1610,7 @@
     "hr-023#0"
    ],
    "refusal_reason": "model_refused",
-   "latency_ms": 4787,
+   "latency_ms": 4753,
    "tokens": 471
   }
  ]

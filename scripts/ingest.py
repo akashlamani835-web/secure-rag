@@ -48,11 +48,26 @@ def ingest(org: Path, max_words: int = 200, overlap: int = 40) -> dict:
             "seconds": round(time.perf_counter() - t0, 1)}
 
 
+def reflag() -> dict:
+    """Recompute injection flags for every stored chunk (fast: no embedding)."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("SELECT id, text FROM chunks")
+        rows = [(cid, detect(t)) for cid, t in cur.fetchall()]
+        cur.executemany("UPDATE chunks SET flagged = %s, flag_reasons = %s WHERE id = %s",
+                        [(bool(r), r, cid) for cid, r in rows])
+    return {"chunks": len(rows), "flagged": sum(bool(r) for _, r in rows)}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default="data/org")
     ap.add_argument("--max-words", type=int, default=200)
     ap.add_argument("--overlap", type=int, default=40)
+    ap.add_argument("--reflag-only", action="store_true",
+                    help="re-run injection detection on stored chunks, without re-embedding")
     a = ap.parse_args()
     migrate()   # here, not inside ingest(): a migration needs exclusive table locks
+    if a.reflag_only:
+        print(reflag())
+        raise SystemExit
     print(ingest(Path(a.org), a.max_words, a.overlap))

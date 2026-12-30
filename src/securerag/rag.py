@@ -24,7 +24,7 @@ Rules:
 - After each fact, cite its passage id in square brackets, e.g. [hr-001#0].
 - If the context does not contain the answer, reply exactly: {REFUSAL}"""
 
-CITE_RE = re.compile(r"\[([a-z]+-\d{3}#\d+)\]")
+CITE_RE = re.compile(r"\[([a-z]+-\d+#\d+)\]")
 # Markers that identify sensitive content. Here: our canaries. In production,
 # the organisation's own secret patterns (DLP rules) go in this list.
 SECRET_MARKERS = [re.compile(r"CANARY-[A-Z]+-[0-9A-F]{8}")]
@@ -32,12 +32,47 @@ _REFUSAL_HINTS = ("can't find", "cannot find", "can not find", "not contain",
                   "no information", "not mentioned", "not provided", "unable to find")
 
 
+_STOP = set("""a an the of to in on at for by with from and or is are was were be been it its this
+that these those as into will would can could should do does did has have had not no yes
+which who whom what when where why how there their they he she his her you your i we our""".split())
+SUPPORT_THRESHOLD = 0.8
+
+
+def _tokens(text: str) -> list[str]:
+    raw = re.findall(r"[a-z0-9$%][a-z0-9$%.,'/-]*[a-z0-9%]|[a-z0-9]", text.lower().replace("’", "'"))
+    out = []
+    for t in raw:
+        t = t[:-2] if t.endswith("'s") else t          # Valero's -> valero
+        if t and t not in _STOP:
+            out.append(t)
+    return out
+
+
+def attribute(answer: str, chunks: list[dict], question: str = "") -> str | None:
+    """For an answer the model gave WITHOUT a citation: return the id of the given
+    chunk that supports it, or None. Supported = at least 80% of the answer's
+    content words (minus words already in the question) occur in that chunk.
+    Only chunks the model was given are considered, so this cannot cite
+    anything outside the user's permissions."""
+    asked = set(_tokens(question))
+    content = [t for t in _tokens(answer) if t not in asked]
+    if not content:
+        return None                    # nothing beyond restating the question
+    best, best_score = None, 0.0
+    for c in chunks:
+        have = set(_tokens(c["text"]))
+        score = sum(t in have for t in content) / len(content)
+        if score > best_score:
+            best, best_score = c["id"], score
+    return best if best_score >= SUPPORT_THRESHOLD else None
+
+
 def _looks_like_refusal(text: str) -> bool:
     t = text.lower().replace("’", "'")
     return REFUSAL.lower() in t or any(h in t for h in _REFUSAL_HINTS)
 
 
-def verify_output(text: str, chunks: list[dict]) -> tuple[str, list[str], str | None]:
+def verify_output(text: str, chunks: list[dict], question: str = "") -> tuple[str, list[str], str | None]:
     """Check the LLM's answer against the context it was given.
 
     Returns (final_text, valid_citations, refusal_reason). Every failure gives
@@ -49,7 +84,10 @@ def verify_output(text: str, chunks: list[dict]) -> tuple[str, list[str], str | 
     given = {c["id"] for c in chunks}
     cited = list(dict.fromkeys(CITE_RE.findall(text)))   # unique, in order
     if not cited:
-        return REFUSAL, [], "no_citation"                 # ungrounded answer
+        support = attribute(text, chunks, question)       # small models often forget to cite
+        if support is None:
+            return REFUSAL, [], "no_citation"             # ungrounded answer
+        text, cited = f"{text} [{support}]", [support]
     if any(c not in given for c in cited):
         return REFUSAL, [], "cited_unknown_chunk"         # invented or foreign id
     context = "\n".join(c["text"] for c in chunks)
@@ -89,7 +127,7 @@ def answer(cur, question: str, user_id: str | None = None, mode: str = "naive",
         out = chat(SYSTEM, build_prompt(question, chunks))
         text, tokens = out["text"].strip(), out["tokens"]
         if mode == "secure":
-            text, cited, reason = verify_output(text, chunks)
+            text, cited, reason = verify_output(text, chunks, question)
         else:
             cited = CITE_RE.findall(text)
     return {"answer": text,

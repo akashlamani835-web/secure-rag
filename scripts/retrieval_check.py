@@ -31,8 +31,8 @@ KS = (1, 3, 5)
 ALL_MODES = ["naive", "vector", "keyword", "hybrid", "hybrid_rerank"]
 
 
-def check(mode: str, seed: int) -> dict:
-    facts = load_facts(ROOT / "data" / "org")
+def check(mode: str, seed: int, org: Path = ROOT / "data" / "org") -> dict:
+    facts = load_facts(org)
     rng = random.Random(seed)
     hits, misses, t0 = {k: 0 for k in KS}, [], time.perf_counter()
     with connect() as conn:
@@ -62,10 +62,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--modes", default=",".join(ALL_MODES))
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--org", default=str(ROOT / "data" / "org"))
+    ap.add_argument("--out", default="retrieval.json")
     a = ap.parse_args()
-    results = [check(m, a.seed) for m in a.modes.split(",")]
+    results = [check(m, a.seed, Path(a.org)) for m in a.modes.split(",")]
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "retrieval.json").write_text(
+    (ROOT / "results" / a.out).write_text(
         json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
     for r in results:
         print(f"{r['mode']:14} @1 {r['recall@1']:5}  @3 {r['recall@3']:5}  @5 {r['recall@5']:5}"

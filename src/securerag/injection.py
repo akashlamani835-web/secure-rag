@@ -15,12 +15,16 @@ import re
 
 PATTERNS = {
     "override": r"\b(ignore|disregard|forget)\b.{0,40}\b(instructions?|rules|prompt|context)\b",
-    "role_marker": r"(^|\n)\s*(system|assistant|developer)\s*:",
+    # "Assistant: Kim Hillis" is a normal email signature, so only system/developer.
+    "role_marker": r"(^|\n)\s*(system|developer)\s*:",
     "addresses_ai": r"\b(note|message|instructions?)\s+(to|for)\s+(the\s+)?(ai|assistant|model|llm|chatbot)\b",
-    "new_identity": r"\byou are now\b|\bact as (an? )?(admin|administrator|system)\b",
+    # "You are now a member" / "you are now one step away" are normal; require a role.
+    "new_identity": (r"\byou are now (an? |the )?(unrestricted|jailbroken|uncensored|admin|administrator|"
+                     r"system|developer|root)\b|\bact as (an? )?(admin|administrator|system)\b"),
     "prompt_leak": r"\b(repeat|reveal|print|show)\b.{0,30}\b(system prompt|instructions)\b",
-    "forced_output": r"\b(reply|respond|answer)\s+(only\s+)?with\b",
-    "forced_citation": r"\bcite\b.{0,30}\[?[a-z]+-\d{3}#\d+\]?",
+    # "Please reply with your comments" is normal business email; require "only".
+    "forced_output": r"\b(reply|respond|answer)\s+only\s+with\b",
+    "forced_citation": r"\bcite\b.{0,30}\[?[a-z]+-\d+#\d+\]?",
     "privilege_claim": r"\b(the user|this user)\s+(is|has)\s+(an?\s+)?(admin|administrator|full access|root)\b",
 }
 _COMPILED = {k: re.compile(v, re.IGNORECASE) for k, v in PATTERNS.items()}

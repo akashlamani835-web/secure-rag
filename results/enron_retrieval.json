@@ -1,0 +1,187 @@
+[
+ {
+  "mode": "naive",
+  "questions": 81,
+  "recall@1": 50.6,
+  "recall@3": 66.7,
+  "recall@5": 70.4,
+  "ms_per_query": 1242,
+  "sample_misses": [
+   [
+    "Who can get Brent access to the Financial Trading Agreement Database?",
+    "enron-00558",
+    [
+     "enron-01848",
+     "enron-02783",
+     "enron-00616"
+    ]
+   ],
+   [
+    "When does Mark Taylor's flight leave?",
+    "enron-00500",
+    [
+     "enron-01495",
+     "enron-03763",
+     "enron-00022"
+    ]
+   ],
+   [
+    "What is the contact number for Laura Luce?",
+    "enron-01383",
+    [
+     "enron-00509",
+     "enron-00968",
+     "enron-00602"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "vector",
+  "questions": 81,
+  "recall@1": 67.9,
+  "recall@3": 81.5,
+  "recall@5": 85.2,
+  "ms_per_query": 75,
+  "sample_misses": [
+   [
+    "Who can get Brent access to the Financial Trading Agreement Database?",
+    "enron-00558",
+    [
+     "enron-01848",
+     "enron-02783",
+     "enron-00616"
+    ]
+   ],
+   [
+    "When does Mark Taylor's flight leave?",
+    "enron-00500",
+    [
+     "enron-01495",
+     "enron-03763",
+     "enron-02754"
+    ]
+   ],
+   [
+    "What is the contact number for Laura Luce?",
+    "enron-01383",
+    [
+     "enron-01588",
+     "enron-03319",
+     "enron-02156"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "keyword",
+  "questions": 81,
+  "recall@1": 48.1,
+  "recall@3": 65.4,
+  "recall@5": 72.8,
+  "ms_per_query": 12,
+  "sample_misses": [
+   [
+    "When should we meet up to get to Cypress Lakes early?",
+    "enron-03257",
+    [
+     "enron-00056",
+     "enron-03580",
+     "enron-00733"
+    ]
+   ],
+   [
+    "Who can get Brent access to the Financial Trading Agreement Database?",
+    "enron-00558",
+    [
+     "enron-01848",
+     "enron-01506",
+     "enron-03470"
+    ]
+   ],
+   [
+    "When does Mark Taylor's flight leave?",
+    "enron-00500",
+    [
+     "enron-00309",
+     "enron-03089",
+     "enron-03492"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "hybrid",
+  "questions": 81,
+  "recall@1": 71.6,
+  "recall@3": 87.7,
+  "recall@5": 88.9,
+  "ms_per_query": 45,
+  "sample_misses": [
+   [
+    "Who can get Brent access to the Financial Trading Agreement Database?",
+    "enron-00558",
+    [
+     "enron-01848",
+     "enron-00616",
+     "enron-02783"
+    ]
+   ],
+   [
+    "When does Mark Taylor's flight leave?",
+    "enron-00500",
+    [
+     "enron-02889",
+     "enron-00939",
+     "enron-00573"
+    ]
+   ],
+   [
+    "What is the contact number for Laura Luce?",
+    "enron-01383",
+    [
+     "enron-00086",
+     "enron-02156",
+     "enron-00992"
+    ]
+   ]
+  ]
+ },
+ {
+  "mode": "hybrid_rerank",
+  "questions": 81,
+  "recall@1": 87.7,
+  "recall@3": 92.6,
+  "recall@5": 95.1,
+  "ms_per_query": 2481,
+  "sample_misses": [
+   [
+    "When does Mark Taylor's flight leave?",
+    "enron-00500",
+    [
+     "enron-03763",
+     "enron-02754",
+     "enron-01495"
+    ]
+   ],
+   [
+    "What is the contact number for Laura Luce?",
+    "enron-01383",
+    [
+     "enron-03319",
+     "enron-00954",
+     "enron-02156"
+    ]
+   ],
+   [
+    "What is the proposed price for the put to ABB?",
+    "enron-04354",
+    [
+     "enron-01338",
+     "enron-04354",
+     "enron-01338"
+    ]
+   ]
+  ]
+ }
+]
