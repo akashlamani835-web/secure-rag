@@ -1,6 +1,10 @@
 """Read every document listed in the database, chunk it, embed the chunks and
 store them. Idempotent: a document's old chunks are replaced.
 
+A chunk whose exact text is already stored keeps its stored vector (same text,
+same model, same vector), so re-ingesting after a small change only embeds
+what changed.
+
 Usage:  python scripts/ingest.py [--org data/org] [--max-words 200] [--overlap 40]
 """
 import argparse
@@ -13,7 +17,7 @@ from pgvector.psycopg import register_vector  # noqa: E402
 
 from securerag.chunking import chunk_text  # noqa: E402
 from securerag.db import connect  # noqa: E402
-from securerag.embed import embed_passages  # noqa: E402
+from securerag.embed import MAX_TOKENS, count_tokens, embed_passages  # noqa: E402
 from securerag.injection import detect  # noqa: E402
 from securerag.migrate import migrate  # noqa: E402
 
@@ -35,15 +39,22 @@ def ingest(org: Path, max_words: int = 200, overlap: int = 40) -> dict:
             docs = cur.fetchall()
             rows = []   # (chunk_id, doc_id, ord, text)
             for doc_id, rel in docs:
-                for i, c in enumerate(chunk_text(read_document(org / rel), max_words, overlap)):
+                text = read_document(org / rel)
+                for i, c in enumerate(chunk_text(text, max_words, overlap,
+                                                 count_tokens=count_tokens, max_tokens=MAX_TOKENS)):
                     rows.append((f"{doc_id}#{i}", doc_id, i, c))
-            vectors = embed_passages([r[3] for r in rows])
+            cur.execute("SELECT DISTINCT ON (text) text, embedding FROM chunks")
+            known = dict(cur.fetchall())
+            todo = sorted({r[3] for r in rows} - known.keys())
+            if todo:
+                known.update(zip(todo, embed_passages(todo)))
+            vectors = [known[r[3]] for r in rows]
             cur.execute("DELETE FROM chunks WHERE doc_id = ANY(%s)", ([d for d, _ in docs],))
             cur.executemany(
                 "INSERT INTO chunks(id, doc_id, ord, text, embedding, flagged, flag_reasons) "
                 "VALUES (%s, %s, %s, %s, %s, %s, %s)",
                 [(*r, v, bool(detect(r[3])), detect(r[3])) for r, v in zip(rows, vectors)])
-    return {"documents": len(docs), "chunks": len(rows),
+    return {"documents": len(docs), "chunks": len(rows), "embedded": len(todo),
             "flagged": sum(bool(detect(r[3])) for r in rows),
             "seconds": round(time.perf_counter() - t0, 1)}
 

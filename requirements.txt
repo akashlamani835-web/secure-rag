@@ -1,0 +1,8 @@
+# Install CPU-only PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+psycopg[binary]==3.2.*
+pgvector==0.4.*
+pyyaml==6.*
+sentence-transformers==5.*
+pytest==8.*
+pyarrow>=20          # only for scripts/enron_build.py

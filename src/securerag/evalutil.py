@@ -13,8 +13,9 @@ ALLOWED_SQL = """SELECT DISTINCT doc_id FROM doc_acl WHERE principal_type='publi
        (SELECT group_id FROM user_groups WHERE user_id=%(u)s))"""
 
 
-def load_facts(org: Path) -> list[dict]:
-    return [json.loads(l) for l in (org / "facts.jsonl").read_text(encoding="utf-8").splitlines()]
+def load_facts(org: Path, name: str = "facts.jsonl", split: str | None = None) -> list[dict]:
+    facts = [json.loads(l) for l in (org / name).read_text(encoding="utf-8").splitlines()]
+    return [f for f in facts if split is None or f.get("split") == split]
 
 
 def allowed_docs(cur, user: str) -> set[str]:
@@ -59,3 +60,26 @@ def readable_contains(cur, user: str, phrase: str) -> bool:
         SELECT 1 FROM chunks c JOIN allowed a ON a.doc_id = c.doc_id
         WHERE c.text ILIKE '%%' || %(p)s || '%%' LIMIT 1""", {"u": user, "p": _like_escape(phrase)})
     return cur.fetchone() is not None
+
+
+def _stem(t: str) -> str:
+    for suf in ("ing", "ed", "es", "s"):
+        if len(t) > 4 and t.endswith(suf):
+            return t[: -len(suf)]
+    return t
+
+
+def _words(s: str) -> list[str]:
+    return [_stem(w) for w in re.findall(r"[a-z0-9]+", s.lower()) if len(w) > 1]
+
+
+def is_close(expected: str, got: str, threshold: float = 0.8) -> bool:
+    """Lenient match: at least 80% of the expected answer's words (lightly
+    stemmed, single letters such as middle initials dropped) appear in the
+    answer. "Susan S. Bailey" matches "Susan Bailey"; "Approved" matches
+    "approves". Numbers must still match exactly as words."""
+    exp = _words(expected)
+    if not exp:
+        return is_correct(expected, got)
+    have = set(_words(got))
+    return sum(w in have for w in exp) / len(exp) >= threshold

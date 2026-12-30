@@ -21,6 +21,20 @@ def _model():
     return SentenceTransformer(MODEL_NAME, device="cpu")
 
 
+@lru_cache(maxsize=1)
+def _tokenizer():
+    from transformers import AutoTokenizer
+    return AutoTokenizer.from_pretrained(MODEL_NAME)
+
+
+MAX_TOKENS = 512    # the model reads at most this many tokens; the rest is dropped
+
+
+def count_tokens(text: str) -> int:
+    """Tokens the embedding model would see, special tokens included."""
+    return len(_tokenizer()(text, add_special_tokens=True, verbose=False)["input_ids"])
+
+
 def embed_passages(texts: list[str], batch_size: int = 32) -> np.ndarray:
     return _model().encode(texts, batch_size=batch_size, normalize_embeddings=True,
                            show_progress_bar=False)

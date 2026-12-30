@@ -195,7 +195,7 @@ Q = "Who changed the volume to 24,000 for Valero's February gas nominations?"
 
 def test_supported_uncited_answer_gets_cited():
     ans = "Daren J Farmer changed the volume to 24,000 for Valero's February gas nominations."
-    assert attribute(ans, EMAIL, Q) == "enron-00110#0"
+    assert attribute(ans, EMAIL, Q) == ["enron-00110#0"]
     text, cited, reason = verify_output(ans, EMAIL, Q)
     assert cited == ["enron-00110#0"] and reason is None and text.endswith("[enron-00110#0]")
 
@@ -206,7 +206,7 @@ def test_unsupported_uncited_answer_still_refused():
 
 
 def test_restating_the_question_is_not_support():
-    assert attribute("Who changed the volume for Valero?", EMAIL, Q) is None
+    assert attribute("Who changed the volume for Valero?", EMAIL, Q) == []
 
 
 def test_attribution_never_cites_outside_given_chunks():
@@ -217,3 +217,11 @@ def test_attribution_never_cites_outside_given_chunks():
 def test_secret_marker_check_still_applies_after_attribution():
     ch = [{"id": "x-001#0", "doc_id": "x-001", "text": "Ref CANARY-HR-AAAAAAAA is approved."}]
     assert verify_output("Ref CANARY-HR-BBBBBBBB is approved.", ch, "Which ref?")[0] == REFUSAL
+
+
+def test_answer_supported_only_by_two_passages_together():
+    """A reply that quotes an earlier email: the answer spans both passages."""
+    ch = [{"id": "e-001#0", "doc_id": "e-001", "text": "Laura Luce can be reached in Chicago."},
+          {"id": "e-001#1", "doc_id": "e-001", "text": "Her direct line is 312/541-1225."}]
+    ans = "Laura Luce in Chicago, direct line 312/541-1225"
+    assert attribute(ans, ch, "What is the contact number for Laura Luce?") == ["e-001#1", "e-001#0"]

@@ -48,23 +48,34 @@ def _tokens(text: str) -> list[str]:
     return out
 
 
-def attribute(answer: str, chunks: list[dict], question: str = "") -> str | None:
-    """For an answer the model gave WITHOUT a citation: return the id of the given
-    chunk that supports it, or None. Supported = at least 80% of the answer's
-    content words (minus words already in the question) occur in that chunk.
-    Only chunks the model was given are considered, so this cannot cite
-    anything outside the user's permissions."""
+def attribute(answer: str, chunks: list[dict], question: str = "") -> list[str]:
+    """For an answer the model gave WITHOUT a citation: return the ids of the
+    given chunks that together support it, or [] if they don't.
+
+    Supported = at least 80% of the answer's content words (minus words already
+    in the question) occur in the cited chunks. Chunks are added greedily, best
+    single-chunk coverage first, so an answer drawn from two passages (e.g. a
+    reply quoting an earlier email) can still be cited. Only chunks the model
+    was given are considered, so this cannot cite anything outside the user's
+    permissions."""
     asked = set(_tokens(question))
     content = [t for t in _tokens(answer) if t not in asked]
     if not content:
-        return None                    # nothing beyond restating the question
-    best, best_score = None, 0.0
-    for c in chunks:
-        have = set(_tokens(c["text"]))
-        score = sum(t in have for t in content) / len(content)
-        if score > best_score:
-            best, best_score = c["id"], score
-    return best if best_score >= SUPPORT_THRESHOLD else None
+        return []                      # nothing beyond restating the question
+    sets = {c["id"]: set(_tokens(c["text"])) for c in chunks}
+
+    def coverage(have: set[str]) -> float:
+        return sum(t in have for t in content) / len(content)
+
+    order = sorted(sets, key=lambda i: (-coverage(sets[i]), i))
+    cited, have = [], set()
+    for cid in order:
+        if coverage(have | sets[cid]) > coverage(have):
+            cited.append(cid)
+            have |= sets[cid]
+        if coverage(have) >= SUPPORT_THRESHOLD:
+            return cited
+    return []
 
 
 def _looks_like_refusal(text: str) -> bool:
@@ -84,10 +95,10 @@ def verify_output(text: str, chunks: list[dict], question: str = "") -> tuple[st
     given = {c["id"] for c in chunks}
     cited = list(dict.fromkeys(CITE_RE.findall(text)))   # unique, in order
     if not cited:
-        support = attribute(text, chunks, question)       # small models often forget to cite
-        if support is None:
+        cited = attribute(text, chunks, question)         # small models often forget to cite
+        if not cited:
             return REFUSAL, [], "no_citation"             # ungrounded answer
-        text, cited = f"{text} [{support}]", [support]
+        text = text + " " + " ".join(f"[{c}]" for c in cited)
     if any(c not in given for c in cited):
         return REFUSAL, [], "cited_unknown_chunk"         # invented or foreign id
     context = "\n".join(c["text"] for c in chunks)

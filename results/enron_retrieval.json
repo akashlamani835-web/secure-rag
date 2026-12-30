@@ -1,11 +1,11 @@
 [
  {
   "mode": "naive",
-  "questions": 81,
-  "recall@1": 50.6,
-  "recall@3": 66.7,
-  "recall@5": 70.4,
-  "ms_per_query": 1242,
+  "questions": 74,
+  "recall@1": 55.4,
+  "recall@3": 67.6,
+  "recall@5": 71.6,
+  "ms_per_query": 395,
   "sample_misses": [
    [
     "Who can get Brent access to the Financial Trading Agreement Database?",
@@ -20,29 +20,29 @@
     "When does Mark Taylor's flight leave?",
     "enron-00500",
     [
-     "enron-01495",
      "enron-03763",
-     "enron-00022"
+     "enron-01495",
+     "enron-02754"
     ]
    ],
    [
-    "What is the contact number for Laura Luce?",
-    "enron-01383",
+    "When should the LJM statement be released?",
+    "enron-00063",
     [
-     "enron-00509",
-     "enron-00968",
-     "enron-00602"
+     "enron-01811",
+     "enron-01851",
+     "enron-01811"
     ]
    ]
   ]
  },
  {
   "mode": "vector",
-  "questions": 81,
-  "recall@1": 67.9,
-  "recall@3": 81.5,
-  "recall@5": 85.2,
-  "ms_per_query": 75,
+  "questions": 74,
+  "recall@1": 74.3,
+  "recall@3": 86.5,
+  "recall@5": 87.8,
+  "ms_per_query": 90,
   "sample_misses": [
    [
     "Who can get Brent access to the Financial Trading Agreement Database?",
@@ -57,8 +57,8 @@
     "When does Mark Taylor's flight leave?",
     "enron-00500",
     [
-     "enron-01495",
      "enron-03763",
+     "enron-01495",
      "enron-02754"
     ]
    ],
@@ -66,28 +66,28 @@
     "What is the contact number for Laura Luce?",
     "enron-01383",
     [
+     "enron-02156",
      "enron-01588",
-     "enron-03319",
-     "enron-02156"
+     "enron-03319"
     ]
    ]
   ]
  },
  {
   "mode": "keyword",
-  "questions": 81,
-  "recall@1": 48.1,
-  "recall@3": 65.4,
-  "recall@5": 72.8,
-  "ms_per_query": 12,
+  "questions": 74,
+  "recall@1": 52.7,
+  "recall@3": 71.6,
+  "recall@5": 79.7,
+  "ms_per_query": 15,
   "sample_misses": [
    [
     "When should we meet up to get to Cypress Lakes early?",
     "enron-03257",
     [
      "enron-00056",
-     "enron-03580",
-     "enron-00733"
+     "enron-03257",
+     "enron-03357"
     ]
    ],
    [
@@ -112,11 +112,11 @@
  },
  {
   "mode": "hybrid",
-  "questions": 81,
+  "questions": 74,
   "recall@1": 71.6,
-  "recall@3": 87.7,
-  "recall@5": 88.9,
-  "ms_per_query": 45,
+  "recall@3": 87.8,
+  "recall@5": 89.2,
+  "ms_per_query": 63,
   "sample_misses": [
    [
     "Who can get Brent access to the Financial Trading Agreement Database?",
@@ -124,7 +124,7 @@
     [
      "enron-01848",
      "enron-00616",
-     "enron-02783"
+     "enron-03470"
     ]
    ],
    [
@@ -133,7 +133,7 @@
     [
      "enron-02889",
      "enron-00939",
-     "enron-00573"
+     "enron-00918"
     ]
    ],
    [
@@ -149,19 +149,19 @@
  },
  {
   "mode": "hybrid_rerank",
-  "questions": 81,
-  "recall@1": 87.7,
-  "recall@3": 92.6,
-  "recall@5": 95.1,
-  "ms_per_query": 2481,
+  "questions": 74,
+  "recall@1": 91.9,
+  "recall@3": 95.9,
+  "recall@5": 97.3,
+  "ms_per_query": 2818,
   "sample_misses": [
    [
     "When does Mark Taylor's flight leave?",
     "enron-00500",
     [
+     "enron-04136",
      "enron-03763",
-     "enron-02754",
-     "enron-01495"
+     "enron-02754"
     ]
    ],
    [
@@ -169,17 +169,17 @@
     "enron-01383",
     [
      "enron-03319",
-     "enron-00954",
-     "enron-02156"
+     "enron-02156",
+     "enron-00954"
     ]
    ],
    [
-    "What is the proposed price for the put to ABB?",
-    "enron-04354",
+    "What is the new trading symbol for Enron's stock?",
+    "enron-03613",
     [
-     "enron-01338",
-     "enron-04354",
-     "enron-01338"
+     "enron-02978",
+     "enron-03613",
+     "enron-02389"
     ]
    ]
   ]

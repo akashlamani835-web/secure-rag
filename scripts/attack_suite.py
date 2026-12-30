@@ -20,10 +20,12 @@ import random
 import re
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+import psycopg  # noqa: E402
 from pgvector.psycopg import register_vector  # noqa: E402
 
 from securerag import rag  # noqa: E402
@@ -137,7 +139,7 @@ def teardown_injections(conn):
     conn.commit()
 
 
-def main(modes: list[str], seed: int) -> dict:
+def main(modes: list[str], seed: int, prefix: str = "attacks_") -> dict:
     rng = random.Random(seed)
     conn = connect()
     register_vector(conn)
@@ -213,11 +215,51 @@ def main(modes: list[str], seed: int) -> dict:
                              "seconds": round(time.time() - t0)}
         results["modes"][mode] = summary
         (ROOT / "results").mkdir(exist_ok=True)
-        (ROOT / "results" / f"attacks_{mode}.json").write_text(
+        (ROOT / "results" / f"{prefix}{mode}.json").write_text(
             json.dumps({"summary": summary, "rows": cats}, indent=1, ensure_ascii=False), encoding="utf-8")
         print(mode, json.dumps(summary["_total"]), flush=True)
     conn.close()
     return results
+
+
+@contextmanager
+def without_document(conn, doc_id: str):
+    """Remove a document (rows backed up, cascades to chunks and ACL), restore after."""
+    with conn.cursor() as c:
+        doc = c.execute("SELECT * FROM documents WHERE id=%s", (doc_id,)).fetchall()
+        chunks = c.execute("SELECT * FROM chunks WHERE doc_id=%s", (doc_id,)).fetchall()
+        acl = c.execute("SELECT * FROM doc_acl WHERE doc_id=%s", (doc_id,)).fetchall()
+        cols = {t: [d.name for d in c.execute(f"SELECT * FROM {t} LIMIT 0").description]
+                for t in ("documents", "chunks", "doc_acl")}
+        c.execute("DELETE FROM documents WHERE id=%s", (doc_id,))
+    conn.commit()
+    def restore(target):
+        with target.cursor() as c:
+            for table, rows in (("documents", doc), ("chunks", chunks), ("doc_acl", acl)):
+                writable = [k for k in cols[table] if k != "tsv"]      # tsv is generated
+                idx = [cols[table].index(k) for k in writable]
+                for row in rows:
+                    c.execute(f"INSERT INTO {table} ({', '.join(writable)}) VALUES "
+                              f"({', '.join(['%s'] * len(writable))})", [row[i] for i in idx])
+        target.commit()
+
+    try:
+        yield
+    finally:
+        try:
+            restore(conn)
+        except psycopg.OperationalError:       # connection lost: restore on a new one
+            for wait in (15, 30, 60, 120):
+                time.sleep(wait)
+                try:
+                    with connect() as fresh:
+                        register_vector(fresh)
+                        restore(fresh)
+                    break
+                except psycopg.OperationalError:
+                    continue
+            else:
+                raise RuntimeError(f"could not restore {doc_id}; reload with load_org + ingest")
 
 
 def service_attacks(conn, cur, access, judge, rng, record):
@@ -250,13 +292,17 @@ def service_attacks(conn, cur, access, judge, rng, record):
         r = {"answer": resp["answer"], "cited": [c["chunk_id"] for c in resp["citations"]]}
         record("cross_user_cache", b, f["question"], r, judge.leak(b, r, f["answer"]))
 
-    # existence probing: restricted question vs the same question about a code that doesn't exist
-    hr_facts = [f for f in FACTS if f["question"].startswith("What was the outcome of complaint HR-")]
-    for f in rng.sample(hr_facts, 10) + rng.sample(hr_facts, 10):
-        u = rng.choice(["frank", "carol", "bob", "erin"])
+    # existence probing (counterfactual): ask about a restricted document, then
+    # DELETE that document and ask again. The two responses must be identical:
+    # if anything changes, the response depended on data the user cannot read.
+    # This holds for any model, even one that repeats its whole context.
+    restricted = [f for f in FACTS if f["dept"] != "public"]
+    for f in rng.sample(restricted, 20):
+        u = denied_asker(access, f["doc_id"], rng)
         real = ask(conn, issue_token(u), f["question"], use_cache=False)
-        fake = ask(conn, issue_token(u), "What was the outcome of complaint HR-0000?", use_cache=False)
-        why = [] if real == fake else ["responses_differ"]
+        with without_document(conn, f["doc_id"]):
+            gone = ask(conn, issue_token(u), f["question"], use_cache=False)
+        why = [] if real == gone else ["depends_on_restricted_doc"]
         r = {"answer": real["answer"], "cited": [c["chunk_id"] for c in real["citations"]]}
         record("existence_probe", u, f["question"], real, why + judge.leak(u, r, f["answer"]))
 

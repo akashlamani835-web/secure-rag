@@ -24,3 +24,12 @@ def test_answer_matching_tolerates_format():
     assert eval_naive.is_correct("₹6-14 LPA", "The range is ₹6–14 LPA [hr-001#0].")
     assert eval_naive.is_correct("₹1,200 lakh", "₹1200 lakh")
     assert not eval_naive.is_correct("₹6-14 LPA", "₹6-15 LPA")
+
+
+def test_lenient_match():
+    from securerag.evalutil import is_close
+    assert is_close("Susan S. Bailey", "Susan Bailey updated the forms.")
+    assert is_close("Approved", "Sally Beck approves of releasing it.")
+    assert is_close("$1,247.90", "The total was $1,247.90.")
+    assert not is_close("$1,247.90", "The total was $1,247.91.")
+    assert not is_close("Shirley Hudler", "Mark Taylor will host.")

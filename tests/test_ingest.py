@@ -20,7 +20,7 @@ from pgvector.psycopg import register_vector  # noqa: E402
 
 import ingest  # noqa: E402
 import load_org  # noqa: E402
-from securerag.embed import DIM, embed_query  # noqa: E402
+from securerag.embed import DIM, embed_passages, embed_query  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -63,3 +63,13 @@ def test_vector_search_finds_exact_document(cur):
     cur.execute("SELECT doc_id FROM chunks ORDER BY embedding <=> %s LIMIT 3",
                 (embed_query("What was the outcome of workplace complaint HR-9830?"),))
     assert "hr-021" in [r[0] for r in cur.fetchall()]
+
+
+def test_reused_vectors_equal_fresh_embeddings(cur):
+    """Re-ingest reuses stored vectors for unchanged text; that is only safe if a
+    stored vector is what the model computes today (fails if the model changed)."""
+    cur.execute("SELECT text, embedding FROM chunks ORDER BY id LIMIT 20")
+    rows = cur.fetchall()
+    fresh = embed_passages([t for t, _ in rows])
+    for (_, stored), f in zip(rows, fresh):
+        assert float(np.dot(np.asarray(stored), f)) > 0.9999

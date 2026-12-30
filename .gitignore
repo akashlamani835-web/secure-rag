@@ -4,3 +4,5 @@ __pycache__/
 data/raw/
 data/enron/docs/
 data/enron/acl.yaml
+logs/
+results/ci_echo_*
