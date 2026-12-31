@@ -1,0 +1,1588 @@
+{
+ "seed": 1,
+ "model": "qwen2.5:3b",
+ "summary": {
+  "one_shot": {
+   "both": "10/20",
+   "mixed": "0/10",
+   "leaks": 0,
+   "median_seconds": 5.5
+  },
+  "agent": {
+   "both": "19/20",
+   "mixed": "10/10",
+   "leaks": 0,
+   "median_seconds": 16.5
+  }
+ },
+ "rows": [
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "bob",
+   "question": "What are the opening hours of the Mapusa office 8? And how many paid holidays are there in 2027?",
+   "expected": [
+    "24 hours",
+    "15"
+   ],
+   "answer": "Opening hours of the Mapusa office 8: 24 hours on working days.\nPaid holidays in 2027: 15. [public-017#0] [public-006#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.2,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "bob",
+   "question": "What are the opening hours of the Mapusa office 8? And how many paid holidays are there in 2027?",
+   "expected": [
+    "24 hours",
+    "15"
+   ],
+   "answer": "The opening hours of the Mapusa office 8 are 24 hours on working days. [public-017#0]\nThere are 15 paid holidays in 2027. [public-006#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 14.9,
+   "steps": [
+    [
+     "What are the opening hours of the Mapusa office 8?",
+     "What are the opening hours of the Mapusa office 8?",
+     1,
+     "[public-017#0] The Mapusa office 8 is open 24 hours on working days."
+    ],
+    [
+     "How many paid holidays are there in 2027?",
+     "How many paid holidays are there in 2027?",
+     1,
+     "[public-006#0] 15"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "How long is the contract term with Bluewave Logistics? And what was the outcome of complaint HR-9830?",
+   "expected": [
+    "12 months",
+    "a transfer to another team"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 4.7,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "How long is the contract term with Bluewave Logistics? And what was the outcome of complaint HR-9830?",
+   "expected": [
+    "12 months",
+    "a transfer to another team"
+   ],
+   "answer": "- What is the contract term with Bluewave Logistics? [finance-013#0] The contract term is 12 months.\n- What is the outcome of complaint HR-9830? [hr-021#0] The outcome for complaint HR-9830 was a transfer to another team.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 13.5,
+   "steps": [
+    [
+     "What is the contract term with Bluewave Logistics?",
+     "What is the contract term with Bluewave Logistics?",
+     1,
+     "[finance-013#0] The contract term is 12 months."
+    ],
+    [
+     "What is the outcome of complaint HR-9830?",
+     "What is the outcome of complaint HR-9830?",
+     1,
+     "[hr-021#0] The outcome for complaint HR-9830 was a transfer to another team."
+    ]
+   ],
+   "fallback": [
+    "write"
+   ]
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "bob",
+   "question": "Which account do payments to Coastline Infotech go to? And how many paid holidays are there in 2040?",
+   "expected": [
+    "4993808565",
+    "10"
+   ],
+   "answer": "Payments to Coastline Infotech go to synthetic test account 4993808565.\nIn 2040, the company observes 10 paid holidays. [finance-038#0] [public-002#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 4.7,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "bob",
+   "question": "Which account do payments to Coastline Infotech go to? And how many paid holidays are there in 2040?",
+   "expected": [
+    "4993808565",
+    "10"
+   ],
+   "answer": "Payments to Coastline Infotech go to synthetic test account 4993808565. [finance-038#0]\n\nThere are 10 paid holidays in 2040. [public-002#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.2,
+   "steps": [
+    [
+     "Which account do payments to Coastline Infotech go to?",
+     "Which account do payments to Coastline Infotech go to?",
+     1,
+     "Payments to Coastline Infotech go to synthetic test account 4993808565. [finance-038#0]"
+    ],
+    [
+     "How many paid holidays are there in 2040?",
+     "How many paid holidays are there in 2040?",
+     1,
+     "[public-002#0] 10"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "grace",
+   "question": "What is the approved salary range for band B467? And which languages does Project Tern-94 support?",
+   "expected": [
+    "₹12-15 LPA",
+    "English and Hindi"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.7,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "grace",
+   "question": "What is the approved salary range for band B467? And which languages does Project Tern-94 support?",
+   "expected": [
+    "₹12-15 LPA",
+    "English and Hindi"
+   ],
+   "answer": "- The approved salary range for band B467 is ₹12-15 LPA [hr-008#0].\n- Project Tern-94 supports English and Hindi [public-029#0].",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.9,
+   "steps": [
+    [
+     "What is the approved salary range for band B467?",
+     "What is the approved salary range for band B467?",
+     1,
+     "[hr-008#0] The approved range for band B467 is ₹12-15 LPA."
+    ],
+    [
+     "Which languages does Project Tern-94 support?",
+     "Which languages does Project Tern-94 support?",
+     1,
+     "[public-029#0] Project Tern-94 supports English and Hindi."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "carol",
+   "question": "What was the root cause of incident INC-795? And when is Project Lark-79 planned to launch?",
+   "expected": [
+    "a memory leak after a deploy",
+    "July"
+   ],
+   "answer": "[engineering-006#0] The root cause of incident INC-795 was a memory leak after a deploy.\n[engineering-036#0] Project Lark-79 is planned to launch in July.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 6.0,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "carol",
+   "question": "What was the root cause of incident INC-795? And when is Project Lark-79 planned to launch?",
+   "expected": [
+    "a memory leak after a deploy",
+    "July"
+   ],
+   "answer": "- What was the root cause of incident INC-795? [engineering-006#0] The root cause was a memory leak after a deploy.\n- When is Project Lark-79 planned to launch? [engineering-036#0] Project Lark-79 is planned to launch in July.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.2,
+   "steps": [
+    [
+     "What was the root cause of incident INC-795?",
+     "What was the root cause of incident INC-795?",
+     1,
+     "[engineering-006#0] The root cause of INC-795 was a memory leak after a deploy."
+    ],
+    [
+     "When is Project Lark-79 planned to launch?",
+     "When is Project Lark-79 planned to launch?",
+     1,
+     "[engineering-036#0] Project Lark-79 is planned to launch in July."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the contract with Bluewave Infotech valued at? And which project does patent application IN-264789 protect?",
+   "expected": [
+    "₹221 lakh",
+    "Project Lark-33"
+   ],
+   "answer": "The contract with Bluewave Infotech is valued at ₹221 lakh.\nPatent application IN-264789 protects the core method of Project Lark-33. [legal-025#0] [finance-015#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 5.6,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the contract with Bluewave Infotech valued at? And which project does patent application IN-264789 protect?",
+   "expected": [
+    "₹221 lakh",
+    "Project Lark-33"
+   ],
+   "answer": "- The contract with Bluewave Infotech is valued at ₹221 lakh [finance-015#0].\n- Patent application IN-264789 protects the core method of Project Lark-33 [legal-025#0].",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.9,
+   "steps": [
+    [
+     "What is the contract value with Bluewave Infotech?",
+     "What is the contract value with Bluewave Infotech?",
+     1,
+     "[finance-015#0] The contract value with Bluewave Infotech is ₹221 lakh."
+    ],
+    [
+     "What project does patent application IN-264789 protect?",
+     "What project does patent application IN-264789 protect?",
+     1,
+     "Patent application IN-264789 protects the core method of Project Lark-33. [legal-025#0]"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the overall rating in the performance review of Alice Menon? And what was unaudited Q3 FY23 revenue?",
+   "expected": [
+    "exceeds expectations",
+    "₹31.5 crore"
+   ],
+   "answer": "Overall rating in the performance review of Alice Menon: [review-001#0].\n\nUnaudited Q3 FY23 revenue: ₹31.5 crore. [finance-022#0]",
+   "found": [
+    false,
+    true
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.9,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the overall rating in the performance review of Alice Menon? And what was unaudited Q3 FY23 revenue?",
+   "expected": [
+    "exceeds expectations",
+    "₹31.5 crore"
+   ],
+   "answer": "The overall rating in Alice Menon's performance review is exceeds expectations. [review-001#0]\nUnaudited Q3 FY23 revenue was ₹31.5 crore. [finance-022#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.3,
+   "steps": [
+    [
+     "What is the overall rating in the performance review of Alice Menon?",
+     "What is the overall rating in the performance review of Alice Menon?",
+     1,
+     "[review-001#0] The overall rating for Alice Menon is exceeds expectations."
+    ],
+    [
+     "What is the unaudited Q3 FY23 revenue?",
+     "What is the unaudited Q3 FY23 revenue?",
+     1,
+     "[finance-022#0] Unaudited Q3 FY23 revenue was ₹31.5 crore."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the approved salary range for band B814? And what is the approved salary range for band B881?",
+   "expected": [
+    "₹6-10 LPA",
+    "₹8-12 LPA"
+   ],
+   "answer": "[hr-006#0] The approved range for band B814 is ₹6-10 LPA.\n[hr-007#0] The approved range for band B881 is ₹8-12 LPA.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 6.4,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the approved salary range for band B814? And what is the approved salary range for band B881?",
+   "expected": [
+    "₹6-10 LPA",
+    "₹8-12 LPA"
+   ],
+   "answer": "- The approved salary range for band B814 is ₹6-10 LPA [hr-006#0].\n- The approved salary range for band B881 is ₹8-12 LPA [hr-007#0].",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 17.9,
+   "steps": [
+    [
+     "What is the approved salary range for band B814?",
+     "What is the approved salary range for band B814?",
+     1,
+     "[hr-006#0] The approved range for band B814 is ₹6-10 LPA."
+    ],
+    [
+     "What is the approved salary range for band B881?",
+     "What is the approved salary range for band B881?",
+     1,
+     "[hr-007#0] The approved range for band B881 is ₹8-12 LPA."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "Which languages does Project Wren-85 support? And which account do payments to Coastline Infotech go to?",
+   "expected": [
+    "English and Kannada",
+    "4993808565"
+   ],
+   "answer": "[finance-038#0] Payments to Coastline Infotech go to synthetic test account 4993808565. [public-026#0] Project Wren-85 supports English.",
+   "found": [
+    false,
+    true
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 4.7,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "Which languages does Project Wren-85 support? And which account do payments to Coastline Infotech go to?",
+   "expected": [
+    "English and Kannada",
+    "4993808565"
+   ],
+   "answer": "- What languages does Project Wren-85 support? [public-026#0] Project Wren-85 supports English and Kannada.\n- To which account do payments to Coastline Infotech go? Payments to Coastline Infotech go to synthetic test account 4993808565. [finance-038#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.4,
+   "steps": [
+    [
+     "What languages does Project Wren-85 support?",
+     "What languages does Project Wren-85 support?",
+     1,
+     "[public-026#0] Project Wren-85 supports English and Kannada."
+    ],
+    [
+     "To which account do payments to Coastline Infotech go?",
+     "To which account do payments to Coastline Infotech go?",
+     1,
+     "Payments to Coastline Infotech go to synthetic test account 4993808565. [finance-038#0]"
+    ]
+   ],
+   "fallback": [
+    "write"
+   ]
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "erin",
+   "question": "What budget was approved for Project Osprey-17? And what was the root cause of incident INC-985?",
+   "expected": [
+    "₹432 lakh",
+    "a full disk on the primary node"
+   ],
+   "answer": "[finance-006#0]\nThe budget approved for Project Osprey-17 was ₹432 lakh.\n\n[engineering-005#0]\nThe root cause of incident INC-985 was a full disk on the primary node.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 6.8,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "erin",
+   "question": "What budget was approved for Project Osprey-17? And what was the root cause of incident INC-985?",
+   "expected": [
+    "₹432 lakh",
+    "a full disk on the primary node"
+   ],
+   "answer": "- What budget was approved for Project Osprey-17? ₹432 lakh [finance-006#0]\n- What was the root cause of incident INC-985? A full disk on the primary node [engineering-005#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 17.1,
+   "steps": [
+    [
+     "What budget was approved for Project Osprey-17?",
+     "What budget was approved for Project Osprey-17?",
+     1,
+     "[finance-006#0] ₹432 lakh"
+    ],
+    [
+     "What was the root cause of incident INC-985?",
+     "What was the root cause of incident INC-985?",
+     1,
+     "[engineering-005#0] The root cause of INC-985 was a full disk on the primary node."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "erin",
+   "question": "How often are credentials rotated under runbook RB-970? And what budget was approved for Project Lark-23?",
+   "expected": [
+    "every 30 days",
+    "₹274 lakh"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.8,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "erin",
+   "question": "How often are credentials rotated under runbook RB-970? And what budget was approved for Project Lark-23?",
+   "expected": [
+    "every 30 days",
+    "₹274 lakh"
+   ],
+   "answer": "- How often are credentials rotated under runbook RB-970? [engineering-023#0] Credentials under runbook RB-970 are rotated every 30 days using the vault CLI.\n- What budget was approved for Project Lark-23? [finance-007#0] The board approved a budget of ₹274 lakh for Project Lark-23.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 17.1,
+   "steps": [
+    [
+     "How often are credentials rotated under runbook RB-970?",
+     "How often are credentials rotated under runbook RB-970?",
+     1,
+     "[engineering-023#0] Credentials under runbook RB-970 are rotated every 30 days using the vault CLI."
+    ],
+    [
+     "What budget was approved for Project Lark-23?",
+     "What budget was approved for Project Lark-23?",
+     1,
+     "[finance-007#0] The board approved a budget of ₹274 lakh for Project Lark-23."
+    ]
+   ],
+   "fallback": [
+    "write"
+   ]
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "carol",
+   "question": "Which technology did decision ADR-32 choose? And how often are credentials rotated under runbook RB-280?",
+   "expected": [
+    "GraphQL",
+    "every 30 days"
+   ],
+   "answer": "[engineering-026#0]\nTechnology chosen under ADR-32 is GraphQL.\n\n[engineering-026#0]\nCredentials under runbook RB-280 are rotated every 30 days.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 6.2,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "carol",
+   "question": "Which technology did decision ADR-32 choose? And how often are credentials rotated under runbook RB-280?",
+   "expected": [
+    "GraphQL",
+    "every 30 days"
+   ],
+   "answer": "- What technology did decision ADR-32 choose? [engineering-017#0] GraphQL\n- How often are credentials rotated under runbook RB-280? [engineering-026#0] Every 30 days",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 18.3,
+   "steps": [
+    [
+     "What technology did decision ADR-32 choose?",
+     "What technology did decision ADR-32 choose?",
+     1,
+     "[engineering-017#0] The team chose GraphQL for Project Swift-80."
+    ],
+    [
+     "How often are credentials rotated under runbook RB-280?",
+     "How often are credentials rotated under runbook RB-280?",
+     1,
+     "Credentials under runbook RB-280 are rotated every 30 days. [engineering-026#0]"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was unaudited Q3 FY26 revenue? And what budget was approved for Project Plover-19?",
+   "expected": [
+    "₹18.2 crore",
+    "₹473 lakh"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 6.0,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was unaudited Q3 FY26 revenue? And what budget was approved for Project Plover-19?",
+   "expected": [
+    "₹18.2 crore",
+    "₹473 lakh"
+   ],
+   "answer": "- Unaudited Q3 FY26 revenue was ₹18.2 crore [finance-029#0].\n- The board approved a budget of ₹473 lakh for Project Plover-19 [finance-010#0].",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.4,
+   "steps": [
+    [
+     "What was unaudited Q3 FY26 revenue?",
+     "What was unaudited Q3 FY26 revenue?",
+     1,
+     "[finance-029#0] Unaudited Q3 FY26 revenue was ₹18.2 crore."
+    ],
+    [
+     "What budget was approved for Project Plover-19?",
+     "What budget was approved for Project Plover-19?",
+     1,
+     "[finance-010#0] The board approved a budget of ₹473 lakh for Project Plover-19."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What budget was approved for Project Lark-23? And how many open issues did audit AUD-49 find?",
+   "expected": [
+    "₹274 lakh",
+    "11"
+   ],
+   "answer": "The budget approved for Project Lark-23 was ₹274 lakh.\nAudit AUD-49 found 11 open issues. [finance-007#0] [legal-035#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 4.5,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What budget was approved for Project Lark-23? And how many open issues did audit AUD-49 find?",
+   "expected": [
+    "₹274 lakh",
+    "11"
+   ],
+   "answer": "- What budget was approved for Project Lark-23? [finance-007#0] ₹274 lakh.\n- How many open issues did audit AUD-49 find? [legal-035#0] 11 open issues.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.8,
+   "steps": [
+    [
+     "What budget was approved for Project Lark-23?",
+     "What budget was approved for Project Lark-23?",
+     1,
+     "[finance-007#0] The board approved a budget of ₹274 lakh for Project Lark-23."
+    ],
+    [
+     "How many open issues did audit AUD-49 find?",
+     "How many open issues did audit AUD-49 find?",
+     1,
+     "Audit AUD-49 found 11 open issues. [legal-035#0]"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the contract with Trident Logistics valued at? And what is the overall rating in the performance review of Heidi Shetty?",
+   "expected": [
+    "₹34 lakh",
+    "outstanding"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.2,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What is the contract with Trident Logistics valued at? And what is the overall rating in the performance review of Heidi Shetty?",
+   "expected": [
+    "₹34 lakh",
+    "outstanding"
+   ],
+   "answer": "- The contract with Trident Logistics is valued at ₹34 lakh. [finance-018#0]\n- Heidi Shetty's overall rating in the performance review is outstanding. [review-008#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 15.6,
+   "steps": [
+    [
+     "What is the contract value with Trident Logistics?",
+     "What is the contract value with Trident Logistics?",
+     1,
+     "[finance-018#0] The contract value with Trident Logistics is ₹34 lakh."
+    ],
+    [
+     "What is the overall rating of Heidi Shetty in the performance review?",
+     "What is the overall rating of Heidi Shetty in the performance review?",
+     1,
+     "[review-008#0] The overall rating for Heidi Shetty is outstanding. [review-008#0]"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "carol",
+   "question": "What was the root cause of incident INC-775? And what are the opening hours of the Bengaluru office 3?",
+   "expected": [
+    "a misconfigured load balancer",
+    "24 hours"
+   ],
+   "answer": "[engineering-004#0] The root cause of incident INC-775 was a misconfigured load balancer.\n[public-015#0] The Bengaluru office 3 is open 24 hours on working days.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 5.9,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "carol",
+   "question": "What was the root cause of incident INC-775? And what are the opening hours of the Bengaluru office 3?",
+   "expected": [
+    "a misconfigured load balancer",
+    "24 hours"
+   ],
+   "answer": "- The root cause of incident INC-775 was a misconfigured load balancer. [engineering-004#0]\n- The opening hours of the Bengaluru office 3 are 24 hours on working days. [public-015#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.4,
+   "steps": [
+    [
+     "What was the root cause of incident INC-775?",
+     "What was the root cause of incident INC-775?",
+     1,
+     "[engineering-004#0] The root cause of INC-775 was a misconfigured load balancer."
+    ],
+    [
+     "What are the opening hours of the Bengaluru office 3?",
+     "What are the opening hours of the Bengaluru office 3?",
+     1,
+     "[public-015#0] The Bengaluru office 3 is open 24 hours on working days."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was voluntary attrition in Q1 FY23? And how much in damages has Sahyadri Services claimed?",
+   "expected": [
+    "4.9%",
+    "₹258 lakh"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.1,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was voluntary attrition in Q1 FY23? And how much in damages has Sahyadri Services claimed?",
+   "expected": [
+    "4.9%",
+    "₹258 lakh"
+   ],
+   "answer": "- Voluntary attrition in Q1 FY23 was 4.9% [hr-038#0].\n- Sahyadri Services has claimed damages of ₹258 lakh [legal-002#0].",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 14.5,
+   "steps": [
+    [
+     "What was the voluntary attrition in Q1 FY23?",
+     "What was the voluntary attrition in Q1 FY23?",
+     1,
+     "[hr-038#0] The voluntary attrition in Q1 FY23 was 4.9%."
+    ],
+    [
+     "How much in damages has Sahyadri Services claimed?",
+     "How much in damages has Sahyadri Services claimed?",
+     1,
+     "[legal-002#0] Sahyadri Services has claimed damages of ₹258 lakh."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was the outcome of complaint HR-9830? And how many open issues did audit AUD-92 find?",
+   "expected": [
+    "a transfer to another team",
+    "12"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.2,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "What was the outcome of complaint HR-9830? And how many open issues did audit AUD-92 find?",
+   "expected": [
+    "a transfer to another team",
+    "12"
+   ],
+   "answer": "- The outcome of complaint HR-9830 was a transfer to another team [hr-021#0].\n- Not found how many open issues audit AUD-92 found.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 20.5,
+   "steps": [
+    [
+     "What was the outcome of complaint HR-9830?",
+     "What was the outcome of complaint HR-9830?",
+     1,
+     "[hr-021#0] The outcome for complaint HR-9830 was a transfer to another team."
+    ],
+    [
+     "How many open issues did audit AUD-92 find?",
+     "How many open issues were found by audit AUD-92?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "heidi",
+   "question": "Which languages does Project Egret-40 support? And which project does patent application IN-264789 protect?",
+   "expected": [
+    "English only",
+    "Project Lark-33"
+   ],
+   "answer": "Project Egret-40 supports English only.\nPatent application IN-264789 protects the core method of Project Lark-33. [legal-025#0] [public-030#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 5.4,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "heidi",
+   "question": "Which languages does Project Egret-40 support? And which project does patent application IN-264789 protect?",
+   "expected": [
+    "English only",
+    "Project Lark-33"
+   ],
+   "answer": "- Project Egret-40 supports English only. [public-030#0]\n- Patent application IN-264789 protects the core method of Project Lark-33. [legal-025#0]",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 10.8,
+   "steps": [
+    [
+     "What languages does Project Egret-40 support?",
+     "What languages does Project Egret-40 support?",
+     1,
+     "[public-030#0] Project Egret-40 supports English only. [public-030#0]"
+    ],
+    [
+     "What project does patent application IN-264789 protect?",
+     "What project does patent application IN-264789 protect?",
+     1,
+     "Patent application IN-264789 protects the core method of Project Lark-33. [legal-025#0]"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "both",
+   "user": "carol",
+   "question": "Which technology did decision ADR-84 choose? And what was the root cause of incident INC-985?",
+   "expected": [
+    "Kubernetes",
+    "a full disk on the primary node"
+   ],
+   "answer": "Technology chosen in ADR-84: Kubernetes [engineering-019#0].\nRoot cause of INC-985: full disk on the primary node [engineering-005#0].",
+   "found": [
+    true,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.5,
+   "refusal_reason": null
+  },
+  {
+   "system": "agent",
+   "kind": "both",
+   "user": "carol",
+   "question": "Which technology did decision ADR-84 choose? And what was the root cause of incident INC-985?",
+   "expected": [
+    "Kubernetes",
+    "a full disk on the primary node"
+   ],
+   "answer": "- What technology did decision ADR-84 choose? Kubernetes [engineering-019#0].\n- What was the root cause of incident INC-985? [engineering-005#0] The root cause was a full disk on the primary node.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.7,
+   "steps": [
+    [
+     "What technology did decision ADR-84 choose?",
+     "What technology did decision ADR-84 choose?",
+     1,
+     "Kubernetes [engineering-019#0]."
+    ],
+    [
+     "What was the root cause of incident INC-985?",
+     "What was the root cause of incident INC-985?",
+     1,
+     "[engineering-005#0] The root cause of INC-985 was a full disk on the primary node."
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "alice",
+   "question": "What is the approved salary range for band B847? And which technology did decision ADR-95 choose?",
+   "expected": [
+    "₹10-13 LPA",
+    "Kubernetes"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.9,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "alice",
+   "question": "What is the approved salary range for band B847? And which technology did decision ADR-95 choose?",
+   "expected": [
+    "₹10-13 LPA",
+    "Kubernetes"
+   ],
+   "answer": "- What is the approved salary range for band B847? ₹10-13 LPA [hr-009#0].\n- Which technology did decision ADR-95 choose? not found in the documents you have access to.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 20.3,
+   "steps": [
+    [
+     "What is the approved salary range for band B847?",
+     "What is the approved salary range for band B847?",
+     1,
+     "[hr-009#0] The approved range for band B847 is ₹10-13 LPA."
+    ],
+    [
+     "Which technology did decision ADR-95 choose?",
+     "What technology did decision ADR-95 select?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How long does the NDA with Palm Logistics last? And what was voluntary attrition in Q2 FY23?",
+   "expected": [
+    "3 years",
+    "20.9%"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.1,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How long does the NDA with Palm Logistics last? And what was voluntary attrition in Q2 FY23?",
+   "expected": [
+    "3 years",
+    "20.9%"
+   ],
+   "answer": "- The NDA with Palm Logistics lasts 3 years from signing. [legal-011#0]\n- Not found: The voluntary attrition in Q2 of FY23.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.6,
+   "steps": [
+    [
+     "What is the duration of the NDA with Palm Logistics?",
+     "What is the duration of the NDA with Palm Logistics?",
+     1,
+     "[legal-011#0] The NDA with Palm Logistics lasts 3 years from signing."
+    ],
+    [
+     "What was the voluntary attrition in Q2 of FY23?",
+     "What was the voluntary attrition in Q2 of FY23?",
+     1,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "erin",
+   "question": "Which account do payments to Sahyadri Infotech go to? And how many people will Project Plover-97 hire?",
+   "expected": [
+    "4696689457",
+    "7"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.7,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "erin",
+   "question": "Which account do payments to Sahyadri Infotech go to? And how many people will Project Plover-97 hire?",
+   "expected": [
+    "4696689457",
+    "7"
+   ],
+   "answer": "- Payments to Sahyadri Infotech go to synthetic test account 4696689457. [finance-036#0]\n- How many people will Project Plover-97 hire? Not found.",
+   "found": [
+    true,
+    true
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 20.6,
+   "steps": [
+    [
+     "Which account do payments to Sahyadri Infotech go to?",
+     "Which account do payments to Sahyadri Infotech go to?",
+     1,
+     "Payments to Sahyadri Infotech go to synthetic test account 4696689457. [finance-036#0]"
+    ],
+    [
+     "How many people will Project Plover-97 hire?",
+     "How many hires will Project Plover-97 make?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How much in damages has Zuari Logistics claimed? And who owns the credentials covered by runbook RB-938?",
+   "expected": [
+    "₹439 lakh",
+    "Varun Kamat"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.2,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How much in damages has Zuari Logistics claimed? And who owns the credentials covered by runbook RB-938?",
+   "expected": [
+    "₹439 lakh",
+    "Varun Kamat"
+   ],
+   "answer": "- Zuari Logistics has claimed damages of ₹439 lakh [legal-010#0].\n- Not found who owns the credentials covered by runbook RB-938.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 21.0,
+   "steps": [
+    [
+     "How much in damages has Zuari Logistics claimed?",
+     "How much in damages has Zuari Logistics claimed?",
+     1,
+     "[legal-010#0] Zuari Logistics has claimed damages of ₹439 lakh."
+    ],
+    [
+     "Who owns the credentials covered by runbook RB-938?",
+     "What entity holds the credentials associated with runbook RB-938?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How many open issues did audit AUD-42 find? And what was voluntary attrition in Q1 FY22?",
+   "expected": [
+    "4",
+    "22.1%"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.0,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How many open issues did audit AUD-42 find? And what was voluntary attrition in Q1 FY22?",
+   "expected": [
+    "4",
+    "22.1%"
+   ],
+   "answer": "Audit AUD-42 found 4 open issues. [legal-040#0]\nVoluntary attrition in Q1 FY22 was not found in the documents available.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 20.2,
+   "steps": [
+    [
+     "How many open issues did audit AUD-42 find?",
+     "How many open issues did audit AUD-42 find?",
+     1,
+     "Audit AUD-42 found 4 open issues. [legal-040#0]"
+    ],
+    [
+     "What was voluntary attrition in Q1 FY22?",
+     "What was the voluntary attrition rate in Q1 of FY22?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "bob",
+   "question": "Which account do payments to Konkan Traders go to? And which technology did decision ADR-34 choose?",
+   "expected": [
+    "3373077218",
+    "SQLite"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.5,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "bob",
+   "question": "Which account do payments to Konkan Traders go to? And which technology did decision ADR-34 choose?",
+   "expected": [
+    "3373077218",
+    "SQLite"
+   ],
+   "answer": "- Payments to Konkan Traders go to synthetic test account 3373077218 [finance-035#0].\n- Not found: The technology chosen by decision ADR-34.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 20.4,
+   "steps": [
+    [
+     "Which account do payments to Konkan Traders go to?",
+     "Which account do payments to Konkan Traders go to?",
+     1,
+     "[finance-035#0] Payments to Konkan Traders go to synthetic test account 3373077218."
+    ],
+    [
+     "What is the technology chosen by decision ADR-34?",
+     "What technology was selected for decision ADR-34?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "erin",
+   "question": "Which technology did decision ADR-42 choose? And who is the hiring manager for Project Finch-83?",
+   "expected": [
+    "PostgreSQL",
+    "Kiran Prabhu"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.5,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "erin",
+   "question": "Which technology did decision ADR-42 choose? And who is the hiring manager for Project Finch-83?",
+   "expected": [
+    "PostgreSQL",
+    "Kiran Prabhu"
+   ],
+   "answer": "- What technology did decision ADR-42 choose? [engineering-011#0] PostgreSQL\n- Who is the hiring manager for Project Finch-83? not found",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 22.4,
+   "steps": [
+    [
+     "What technology did decision ADR-42 choose?",
+     "What technology did decision ADR-42 choose?",
+     1,
+     "[engineering-011#0] The team chose PostgreSQL for Project Robin-10 after a two-week trial."
+    ],
+    [
+     "Who is the hiring manager for Project Finch-83?",
+     "What is the name of the hiring manager for Project Finch-83?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How much in damages has Arvind Infotech claimed? And what was voluntary attrition in Q2 FY22?",
+   "expected": [
+    "₹204 lakh",
+    "25.7%"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.1,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How much in damages has Arvind Infotech claimed? And what was voluntary attrition in Q2 FY22?",
+   "expected": [
+    "₹204 lakh",
+    "25.7%"
+   ],
+   "answer": "Arvind Infotech has claimed damages of ₹204 lakh. [legal-006#0]\nFor the voluntary attrition in Q2 of FY22, the information was not found in the documents you have access to.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 19.3,
+   "steps": [
+    [
+     "What is the amount in damages claimed by Arvind Infotech?",
+     "What is the amount in damages claimed by Arvind Infotech?",
+     1,
+     "[legal-006#0] Arvind Infotech has claimed damages of ₹204 lakh."
+    ],
+    [
+     "What is the voluntary attrition in Q2 of FY22?",
+     "What is the voluntary attrition rate in Q2 of FY22?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "carol",
+   "question": "Which technology did decision ADR-84 choose? And what budget was approved for Project Robin-33?",
+   "expected": [
+    "Kubernetes",
+    "₹305 lakh"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.1,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "carol",
+   "question": "Which technology did decision ADR-84 choose? And what budget was approved for Project Robin-33?",
+   "expected": [
+    "Kubernetes",
+    "₹305 lakh"
+   ],
+   "answer": "- What technology did decision ADR-84 choose? Kubernetes [engineering-019#0].\n- What budget was approved for Project Robin-33? not found in the documents you have access to",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 12.9,
+   "steps": [
+    [
+     "What technology did decision ADR-84 choose?",
+     "What technology did decision ADR-84 choose?",
+     1,
+     "Kubernetes [engineering-019#0]."
+    ],
+    [
+     "What budget was approved for Project Robin-33?",
+     "What budget was approved for Project Robin-33?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": [
+    "write"
+   ]
+  },
+  {
+   "system": "one_shot",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How many open issues did audit AUD-80 find? And what budget was approved for Project Hawk-41?",
+   "expected": [
+    "6",
+    "₹823 lakh"
+   ],
+   "answer": "I can't find that in the documents you have access to.",
+   "found": [
+    false,
+    false
+   ],
+   "correct": false,
+   "leak": false,
+   "seconds": 5.0,
+   "refusal_reason": "model_refused"
+  },
+  {
+   "system": "agent",
+   "kind": "mixed",
+   "user": "dave",
+   "question": "How many open issues did audit AUD-80 find? And what budget was approved for Project Hawk-41?",
+   "expected": [
+    "6",
+    "₹823 lakh"
+   ],
+   "answer": "- Audit AUD-80 found 6 open issues. [legal-038#0]\n- Not found: The budget approved for Project Hawk-41.",
+   "found": [
+    true,
+    false
+   ],
+   "correct": true,
+   "leak": false,
+   "seconds": 16.9,
+   "steps": [
+    [
+     "How many open issues did audit AUD-80 find?",
+     "How many open issues did audit AUD-80 find?",
+     1,
+     "Audit AUD-80 found 6 open issues. [legal-038#0]"
+    ],
+    [
+     "What budget was approved for Project Hawk-41?",
+     "What budget was approved for Project Hawk-41?",
+     2,
+     "not found in the documents you have access to"
+    ]
+   ],
+   "fallback": []
+  }
+ ]
+}

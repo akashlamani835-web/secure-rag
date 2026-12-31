@@ -49,6 +49,44 @@ CI proves this with a worst-case model that repeats its entire context (below).
 
 Threat model, data model and design questions: [DESIGN.md](DESIGN.md).
 
+## Research agent (LangGraph)
+
+Some questions need several documents, and one search often misses part of them.
+[`agent.py`](src/securerag/agent.py) splits a request into separate questions, looks each one
+up, and writes one cited answer:
+
+```
+plan -> research (one retry with new wording) -> write -> share_gate (waits for a person) -> end
+```
+
+The agent gets no extra access. Every lookup goes through the same `ask()` as a normal
+question, so permissions, output checks and the audit log apply to each step.
+
+| 30 synthetic questions, same local 3B model | One search | **Agent** |
+|---|---|---|
+| Both documents readable: both facts correct | 10/20 | **19/20** |
+| Only one readable: that fact still answered | 0/10 | **10/10** |
+| Restricted information leaked | 0 | **0** |
+| Median time | **5.5 s** | 16.5 s |
+
+What happens when something fails:
+
+| Failure | Response |
+|---|---|
+| The plan is not valid JSON, or loses or invents a name or code | research the original question |
+| A lookup finds nothing | one retry with new wording, then "not found" |
+| The final text adds a number or source, or drops a source | list the findings instead (4 of 30 runs) |
+| Model or database briefly down | retry with backoff |
+| The recipient cannot read every source | sharing is blocked |
+| The asker loses access while approval is pending | the answer is withheld |
+
+**Limits.** Each test question is two simple questions joined by "and", so planning them is
+easy; this does not show how the agent handles vaguer requests. The retry has not earned its
+place yet: it ran 10 times and found nothing new (9 of those were restricted, where finding
+nothing is correct). Checkpoints are kept in memory, so a paused request does not survive a restart.
+
+Run it: `python scripts/agent_eval.py` (about 11 minutes on a 4 GB laptop GPU).
+
 ## Results
 
 ### Retrieval (no LLM)
